@@ -479,15 +479,15 @@ const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
    ============================================================ */
 const DEMO_PROXIES = ['阿姨（示範）'];
 const DEMO_EXPENSES = [
-  { id:'demo1', demo:true, date:'2027-01-15', cat:'food', item:'桃園機場晚餐', pay:'cash', bank:'', payer:'德德', amount:1800, cur:'TWD', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】搭 IT216 前在機場吃晚餐', createdAt:1 },
-  { id:'demo2', demo:true, date:'2027-01-16', cat:'transport', item:'私鐵', from:'成田機場', to:'上野', pay:'ic', bank:'', payer:'冠冠', amount:15480, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】', createdAt:2 },
-  { id:'demo3', demo:true, date:'2027-01-16', cat:'lodging', item:'新宿飯店 3 晚', pay:'card', bank:'玉山', payer:'米米', amount:180000, cur:'JPY', mode:'ratio', vals:{德德:2,冠冠:2,米米:1,楷傑:1,大奶:1,佩汝:1}, note:'【示範資料】比例分帳：雙人房 2 份、四人房 1 份', createdAt:3 },
-  { id:'demo4', demo:true, date:'2027-01-17', cat:'ticket', item:'澀谷 SKY 門票', pay:'card', bank:'台新', payer:'楷傑', amount:12000, cur:'JPY', mode:'amount', vals:{德德:3000,冠冠:3000,楷傑:3000,大奶:3000}, note:'【示範資料】指定金額：只有四人去', createdAt:4 },
-  { id:'demo5', demo:true, date:'2027-01-18', cat:'transport', item:'新幹線', from:'東京', to:'山形', pay:'card', bank:'國泰', payer:'大奶', amount:69000, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】', createdAt:5 },
-  { id:'demo6', demo:true, date:'2027-01-19', cat:'shrine', item:'藏王御守', pay:'cash', bank:'', payer:'佩汝', amount:1500, cur:'JPY', mode:'amount', vals:{佩汝:1500}, note:'【示範資料】', createdAt:6 },
-  { id:'demo7', demo:true, date:'2027-01-19', cat:'proxy', item:'藏王樹冰餅乾', proxyFor:'阿姨（示範）', pay:'cash', bank:'', payer:'冠冠', amount:2400, cur:'JPY', mode:'amount', vals:{'阿姨（示範）':2400}, note:'【示範資料】代購：由阿姨直接付給冠冠', createdAt:7 },
-  { id:'demo8', demo:true, date:'2027-01-21', cat:'food', item:'河口湖餺飥麵', pay:'cash', bank:'', payer:'德德', amount:9600, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】', createdAt:8 },
-  { id:'demo9', demo:true, date:'2027-01-22', cat:'souvenir', item:'東京香蕉', pay:'card', bank:'中信', payer:'米米', amount:4320, cur:'JPY', mode:'amount', vals:{米米:4320}, note:'【示範資料】', createdAt:9 }
+  { id:'demo1', demo:true, date:'2027-01-15', time:'19:40', cat:'food', item:'桃園機場晚餐', pay:'cash', bank:'', payer:'德德', amount:1800, cur:'TWD', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】搭 IT216 前在機場吃晚餐', createdAt:1 },
+  { id:'demo2', demo:true, date:'2027-01-16', time:'08:15', cat:'transport', item:'私鐵', from:'成田機場', to:'上野', pay:'ic', bank:'', payer:'冠冠', amount:15480, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】', createdAt:2 },
+  { id:'demo3', demo:true, date:'2027-01-16', time:'15:30', cat:'lodging', item:'新宿飯店 3 晚', pay:'card', bank:'玉山', payer:'米米', amount:180000, cur:'JPY', mode:'ratio', vals:{德德:2,冠冠:2,米米:1,楷傑:1,大奶:1,佩汝:1}, note:'【示範資料】比例分帳：雙人房 2 份、四人房 1 份', createdAt:3 },
+  { id:'demo4', demo:true, date:'2027-01-17', time:'17:45', cat:'ticket', item:'澀谷 SKY 門票', pay:'card', bank:'台新', payer:'楷傑', amount:12000, cur:'JPY', mode:'amount', vals:{德德:3000,冠冠:3000,楷傑:3000,大奶:3000}, note:'【示範資料】指定金額：只有四人去', createdAt:4 },
+  { id:'demo5', demo:true, date:'2027-01-18', time:'09:10', cat:'transport', item:'新幹線', from:'東京', to:'山形', pay:'card', bank:'國泰', payer:'大奶', amount:69000, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】', createdAt:5 },
+  { id:'demo6', demo:true, date:'2027-01-19', time:'11:20', cat:'shrine', item:'藏王御守', pay:'cash', bank:'', payer:'佩汝', amount:1500, cur:'JPY', mode:'amount', vals:{佩汝:1500}, note:'【示範資料】', createdAt:6 },
+  { id:'demo7', demo:true, date:'2027-01-19', time:'13:05', cat:'proxy', item:'藏王樹冰餅乾', proxyFor:'阿姨（示範）', pay:'cash', bank:'', payer:'冠冠', amount:2400, cur:'JPY', mode:'amount', vals:{'阿姨（示範）':2400}, note:'【示範資料】代購：由阿姨直接付給冠冠', createdAt:7 },
+  { id:'demo8', demo:true, date:'2027-01-21', time:'12:30', cat:'food', item:'河口湖餺飥麵', pay:'cash', bank:'', payer:'德德', amount:9600, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】', createdAt:8 },
+  { id:'demo9', demo:true, date:'2027-01-22', time:'16:50', cat:'souvenir', item:'東京香蕉', pay:'card', bank:'中信', payer:'米米', amount:4320, cur:'JPY', mode:'amount', vals:{米米:4320}, note:'【示範資料】', createdAt:9 }
 ];
 
 /* ============================================================
@@ -591,6 +591,14 @@ function splitSummary(e){
   const sh = computeShares(e), n = Object.keys(sh).length;
   const m = { equal: '均分', ratio: '比例', amount: '指定金額' }[e.mode] || '';
   return `${m} ${n} 人`;
+}
+const pad2 = n => String(n).padStart(2, '0');
+const nowHM = () => { const d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+const validHM = t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+function timeOf(e){
+  if (e.time) return e.time;
+  if (e.createdAt > 1e12){ const d = new Date(e.createdAt); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  return '';
 }
 function routeLabel(e){
   if (e.cat !== 'transport' || (!e.from && !e.to)) return '';
@@ -871,7 +879,7 @@ function renderLedger(){
   const { date, cat, payer } = { date: $('#fDate').value, cat: $('#fCat').value, payer: $('#fPayer').value };
   const list = allExpenses()
     .filter(e => (!date || e.date === date) && (!cat || e.cat === cat) && (!payer || e.payer === payer))
-    .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+    .sort((a, b) => b.date.localeCompare(a.date) || timeOf(b).localeCompare(timeOf(a)) || (b.createdAt || 0) - (a.createdAt || 0));
   let html = '';
   if (!S.meta.demoHidden) html += `<div class="banner">目前顯示<b>示範資料</b>（標有「示範」字樣），正式記帳前可到下方「設定與備份」隱藏。</div>`;
   if (!list.length) html += '<div class="empty">沒有符合的帳目</div>';
@@ -885,7 +893,7 @@ function renderLedger(){
     html += `<button type="button" class="exp ${e.demo ? 'demo' : ''}" data-open="${esc(e.id)}">
       ${catIcon(e.cat)}
       <div class="grow"><div class="t">${esc(e.item)}${routeLabel(e) ? ' <span style="font-weight:400">' + esc(routeLabel(e)) + '</span>' : ''}${demoTag(e)}${e.photoId ? ' <span class="muted" title="有發票照片">' + ICONS.photo + '</span>' : ''}</div>
-      <div class="s">${esc(e.payer)} 付・${esc(payLabel(e))}・${esc(splitSummary(e))}${e.proxyFor ? '・幫 ' + esc(e.proxyFor) + ' 代購' : ''}</div></div>
+      <div class="s">${timeOf(e) ? esc(timeOf(e)) + '・' : ''}${esc(e.payer)} 付・${esc(payLabel(e))}・${esc(splitSummary(e))}${e.proxyFor ? '・幫 ' + esc(e.proxyFor) + ' 代購' : ''}</div></div>
       <div class="a">${fmt(e.amount, e.cur)}<small>${curOf(e.cur).label}</small></div></button>`;
   }
   $('#lgBody').innerHTML = html;
@@ -942,7 +950,7 @@ function openDetail(id){
       <div class="muted small">${c.label}</div></div>
       <div class="big-num" style="font-size:24px">${fmt(e.amount, e.cur)}</div></div>
     <div class="card"><dl class="dl">
-      <dt>日期</dt><dd>${esc(dateLabel(e.date))}</dd>
+      <dt>日期</dt><dd>${esc(dateLabel(e.date))}${timeOf(e) ? ' ' + esc(timeOf(e)) : ''}</dd>
       <dt>誰付的</dt><dd>${esc(e.payer)}</dd>
       <dt>支付方式</dt><dd>${esc(payLabel(e))}</dd>
       <dt>幣別</dt><dd>${curOf(e.cur).label}</dd>
@@ -990,7 +998,7 @@ function todayDefault(){
 function blankForm(){
   const vals = {}; MEMBERS.forEach(m => vals[m] = true);
   return { id: null, pay: '', bank: '', payer: localStorage.getItem(LS.lastPayer) || '', cat: '', item: '', from: '', to: '', proxyFor: '',
-    date: todayDefault(), amount: '', cur: 'JPY', mode: 'equal', vals, note: '', photo: null, autoProxy: false, createdAt: null };
+    date: todayDefault(), time: nowHM(), amount: '', cur: 'JPY', mode: 'equal', vals, note: '', photo: null, autoProxy: false, createdAt: null };
 }
 function saveDraft(){ if (F && !F.id) try { localStorage.setItem(LS.draft, JSON.stringify(F)); } catch { /* 照片太大時略過 */ try { localStorage.setItem(LS.draft, JSON.stringify({ ...F, photo: null })); } catch {} } }
 function clearDraft(){ localStorage.removeItem(LS.draft); }
@@ -1056,7 +1064,10 @@ function buildForm(restored){
       <div class="hint">選好後，「怎麼分」會自動設成全額由代購對象支付。</div></div>` : ''}</div>`;
 
   html += `<div class="field"><label for="fDateSel"><span class="num">5</span>日期<span class="req">必填</span></label>
-    <select id="fDateSel">${DATES.map(d => opt(d.iso, d.label + (d.note ? '　' + d.note : ''), F.date === d.iso)).join('')}</select></div>`;
+    <select id="fDateSel">${DATES.map(d => opt(d.iso, d.label + (d.note ? '　' + d.note : ''), F.date === d.iso)).join('')}</select>
+    <div class="sub-field"><label for="fTime" class="small">時間（24 小時制）</label>
+      <input type="text" id="fTime" inputmode="numeric" maxlength="5" placeholder="例如 14:30" value="${esc(F.time || '')}" autocomplete="off" style="max-width:160px">
+      <div class="hint">自動記錄輸入當下的時間，需要的話可以修改。</div></div></div>`;
 
   html += `<div class="field"><div class="amount-row">
       <div><label for="fAmount" class="lab" style="display:block;font-weight:500;margin-bottom:6px"><span class="num">6</span>金額<span class="req">必填</span></label>
@@ -1124,6 +1135,7 @@ function validate(){
   else if (!String(F.item || '').trim()) msg = '請填寫項目';
   else if (F.cat === 'proxy' && !F.proxyFor) msg = '請選擇幫誰代購';
   else if (!F.date) msg = '請選擇日期';
+  else if (F.time && !validHM(F.time)) msg = '時間格式請填 00:00～23:59';
   else if (!(amt > 0)) msg = '請輸入金額';
   else {
     const sh = computeShares(F), s = sum(Object.values(sh));
@@ -1177,7 +1189,7 @@ async function submitForm(){
   const old = F.id ? S.expenses.find(x => x.id === F.id) : null;
   const e = {
     id: F.id || uid(), pay: F.pay, bank: F.pay === 'card' ? F.bank : '', payer: F.payer, cat: F.cat,
-    item: String(F.item).trim(), from: F.cat === 'transport' ? String(F.from || '').trim() : '', to: F.cat === 'transport' ? String(F.to || '').trim() : '', proxyFor: F.cat === 'proxy' ? F.proxyFor : '', date: F.date,
+    item: String(F.item).trim(), from: F.cat === 'transport' ? String(F.from || '').trim() : '', to: F.cat === 'transport' ? String(F.to || '').trim() : '', proxyFor: F.cat === 'proxy' ? F.proxyFor : '', date: F.date, time: validHM(F.time || '') ? F.time : nowHM(),
     amount: Math.round(Number(F.amount)), cur: F.cur, mode: F.mode, vals: {}, note: String(F.note || '').trim(),
     photoId: '', createdAt: F.createdAt || Date.now(), updatedAt: Date.now()
   };
@@ -1215,6 +1227,7 @@ $('#formBody').addEventListener('change', async ev => {
   if (t.id === 'fPayerSel'){ F.payer = t.value; updateSplit(); return; }
   if (t.id === 'fItem' && t.tagName === 'SELECT'){ F.item = t.value; validate(); return; }
   if (t.id === 'fDateSel'){ F.date = t.value; validate(); return; }
+  if (t.id === 'fTime'){ const m = F.time.match(/^(\d{1,2}):(\d{1,2})$/); if (m){ F.time = pad2(m[1]) + ':' + pad2(m[2]); t.value = F.time; } validate(); return; }
   if (t.id === 'fCurSel'){ F.cur = t.value; updateSplit(); return; }
   if (t.id === 'fProxyFor'){
     if (t.value === '__new'){ $('#proxyForNew').hidden = false; $('#proxyForName').focus(); return; }
@@ -1237,6 +1250,11 @@ $('#formBody').addEventListener('input', ev => {
     updateSplit(); return;
   }
   if (t.id === 'fNote'){ F.note = t.value; saveDraft(); return; }
+  if (t.id === 'fTime'){
+    let v = t.value.replace(/[^0-9:]/g, '');
+    if (/^\d{3,4}$/.test(v)) v = v.padStart(4, '0').replace(/^(\d\d)(\d\d)$/, '$1:$2');
+    F.time = v; validate(); return;
+  }
   if (t.id === 'fFrom' || t.id === 'fTo'){ F[t.id === 'fFrom' ? 'from' : 'to'] = t.value; saveDraft(); return; }
   if (t.dataset.sp !== undefined && t.type === 'number'){ F.vals[t.dataset.sp] = t.value === '' ? '' : Number(t.value); F.autoProxy = false; updateSplit(); }
 });
