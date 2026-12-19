@@ -504,6 +504,7 @@ const ICONS = {
   shopping:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   other:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></svg>',
   camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.5"/><path d="m21 15-4-4-6 6M14 4v0"/></svg>',
   photo:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg>'
 };
 
@@ -1090,10 +1091,12 @@ function buildForm(restored){
     <textarea id="fNote" placeholder="想補充的事">${esc(F.note)}</textarea></div>`;
 
   html += `<div class="field"><span class="lab"><span class="num">10</span>發票明細</span>
-    <div class="cam"><label class="cam-btn" for="fPhoto">${ICONS.camera}<span id="camLabel">拍發票</span></label>
+    <div class="cam" style="flex-wrap:wrap"><label class="cam-btn" for="fPhoto">${ICONS.camera}<span id="camLabel">拍發票</span></label>
+      <label class="cam-btn" for="fPhotoLib">${ICONS.upload}<span>從手機上傳</span></label>
       <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fPhotoLib" accept="image/*" hidden>
       <div id="photoBox"></div></div>
-    <div class="hint">會開啟手機相機，照片自動壓縮後儲存。</div></div>`;
+    <div class="hint">可直接拍照，或從相簿／檔案選一張照片，會自動壓縮後儲存。</div></div>`;
 
   $('#formBody').innerHTML = html;
   renderPhoto();
@@ -1234,7 +1237,7 @@ $('#formBody').addEventListener('change', async ev => {
     F.proxyFor = t.value; F.autoProxy = !!t.value; applyProxyAuto(); buildForm(); return;
   }
   if (t.dataset.sp !== undefined && t.type === 'checkbox'){ F.vals[t.dataset.sp] = t.checked; F.autoProxy = false; updateSplit(); return; }
-  if (t.id === 'fPhoto' && t.files && t.files[0]){
+  if ((t.id === 'fPhoto' || t.id === 'fPhotoLib') && t.files && t.files[0]){
     toast('照片處理中…');
     try { const data = await compressImage(t.files[0]); F.photo = { id: null, data }; renderPhoto(); validate(); }
     catch { toast('無法讀取這張照片'); }
