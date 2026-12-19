@@ -1,7 +1,7 @@
 name: 更新臺灣銀行日圓匯率
 on:
-  schedule:
-    - cron: '7 1-9 * * 1-5'   # 台灣時間週一至週五 09:07–17:07 每小時
+  # schedule: 暫停：臺灣銀行網站會擋自動程式
+  #   - cron: '7 1-9 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write
