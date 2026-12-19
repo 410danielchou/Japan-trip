@@ -8,6 +8,7 @@ raw = urllib.request.urlopen(req, timeout=30).read()
 text = raw.decode("utf-8-sig", errors="replace")
 row = next((r for r in csv.reader(io.StringIO(text)) if r and r[0].strip() == "JPY"), None)
 if not row:
+    print(repr(text[:800]))
     sys.exit("找不到 JPY 匯率")
 cells = [c.strip() for c in row]
 sell = cells.index("本行賣出")
