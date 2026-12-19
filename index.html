@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E5B94">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旅行記帳">
+<title>東京・藏王・富士山 旅行記帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   色彩與字型（依規格）
+   ============================================================ */
+:root{
+  --bg:#F7F9FC;      /* 雪頂白 */
+  --blue:#1E5B94;    /* 富士晴空藍 */
+  --gray:#E6E6E0;    /* 水泥淺灰 */
+  --text:#333333;    /* 炭灰 */
+  --green:#4A7C59;   /* 抹茶綠 */
+  --cta:#D25F57;     /* 陶土橘 */
+  --line:#D6D6CF;
+  --muted:#6B6B66;
+  --white:#FFFFFF;
+  --sky:#DCE8F3;
+  --radius:14px;
+  --nav-h:68px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:480px;margin:0 auto;min-height:100vh}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none !important}
+
+/* ---------- 首頁插畫橫幅 ---------- */
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.hero-text{padding:14px 20px 18px;background:var(--white);border-bottom:1px solid var(--line)}
+.hero-text h1{margin:0;font-size:22px;line-height:1.4;color:var(--blue);font-weight:700;letter-spacing:.04em}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:4px;font-size:15px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:14px;background:var(--gray);color:var(--text)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.pill.ok .dot{background:var(--green)}
+.pill.wait .dot{background:#C9A227}
+.pill.off .dot{background:var(--cta)}
+
+/* 插畫動態 */
+.cloud{animation:drift 28s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:36s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(18px)}}
+.lantern-swing{transform-box:fill-box;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite alternate}
+.lantern-swing.l2{animation-duration:5.2s;animation-delay:-2s}
+@keyframes swing{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.daruma-wobble{transform-box:fill-box;transform-origin:50% 100%;animation:wobble 8s ease-in-out infinite}
+@keyframes wobble{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-6deg)}91%{transform:rotate(5deg)}96%{transform:rotate(-2deg)}}
+.petal{transform-box:fill-box;transform-origin:50% 50%;animation:fall 10s linear infinite;opacity:0}
+@keyframes fall{
+  0%{transform:translate(0,-10px) rotate(0);opacity:0}
+  10%{opacity:1}
+  85%{opacity:1}
+  100%{transform:translate(-46px,200px) rotate(320deg);opacity:0}
+}
+/* 配合裝置「減少動態效果」設定：關閉動畫 */
+@media (prefers-reduced-motion: reduce){
+  .cloud,.lantern-swing,.daruma-wobble{animation:none !important}
+  .petal{animation:none !important;opacity:1;transform:translateY(var(--rest,60px))}
+  *{transition:none !important;scroll-behavior:auto !important}
+}
+
+/* ---------- 版面 ---------- */
+main{padding:16px 16px 8px}
+.page{display:none}
+.page.active{display:block;animation:fadeIn .2s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.page.active{animation:none}}
+h2{font-size:20px;margin:4px 0 12px;color:var(--blue);line-height:1.4}
+h3{font-size:17px;margin:0 0 8px;line-height:1.5}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card.soft{background:var(--gray);border-color:var(--gray)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.tag-demo{display:inline-block;font-size:12px;line-height:1.6;padding:0 6px;border-radius:6px;background:var(--gray);color:var(--muted);border:1px dashed #A9A9A2;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:28px 8px}
+
+/* 選擇條（人、幣別） */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:15px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.seg{display:flex;background:var(--gray);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;min-height:42px;border:0;border-radius:9px;background:transparent;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--white);color:var(--blue);font-weight:700;box-shadow:0 0 0 1px var(--line)}
+
+/* 總覽 */
+.big-num{font-size:30px;font-weight:700;color:var(--blue);line-height:1.3;letter-spacing:.01em}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kpi{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kpi .lab{font-size:14px;color:var(--muted)}
+.kpi .val{font-size:20px;font-weight:700}
+.cat-row{display:grid;grid-template-columns:40px 1fr auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--gray)}
+.cat-row:first-of-type{border-top:0}
+.cat-ico{width:40px;height:40px;border-radius:12px;background:#E3EDE6;color:var(--green);display:flex;align-items:center;justify-content:center}
+.cat-ico svg{width:24px;height:24px}
+.bar{grid-column:2 / 4;height:8px;background:var(--gray);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.cat-amt{font-weight:700;text-align:right;white-space:nowrap}
+.cat-pct{font-size:14px;color:var(--muted);margin-left:6px}
+.day-row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--gray)}
+.day-row:first-of-type{border-top:0}
+
+/* 結算 */
+.net-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--gray)}
+.net-row:first-of-type{border-top:0}
+.pos{color:var(--green);font-weight:700}
+.neg{color:var(--cta);font-weight:700}
+.xfer{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--gray)}
+.xfer:first-of-type{border-top:0}
+.xfer .who{flex:1;min-width:0;font-size:17px}
+.xfer .who b{font-weight:700}
+.xfer .arrow{color:var(--muted);margin:0 6px}
+.xfer .amt{font-weight:700;font-size:18px;color:var(--blue);white-space:nowrap}
+.xfer.done .who,.xfer.done .amt{opacity:.45;text-decoration:line-through}
+.check{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);white-space:nowrap}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+
+/* 帳目列表 */
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.filters select{min-height:44px;font-size:15px;padding:6px 8px}
+.date-head{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin:16px 4px 6px;font-weight:500}
+.exp{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:8px}
+.exp .cat-ico{flex:none}
+.exp .t{font-weight:700;line-height:1.45}
+.exp .s{font-size:14px;color:var(--muted);line-height:1.5}
+.exp .a{text-align:right;white-space:nowrap;font-weight:700}
+.exp .a small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.exp.demo{border-style:dashed}
+
+/* 底部導覽 */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--white);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav-inner{max-width:480px;margin:0 auto;display:flex}
+.nav button{flex:1;height:var(--nav-h);border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--muted)}
+.nav button svg{width:26px;height:26px}
+.nav button[aria-current="page"]{color:var(--blue);font-weight:700}
+.fab{position:fixed;z-index:21;right:max(16px, calc(50% - 240px + 16px));bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);
+  height:56px;padding:0 22px 0 18px;border:0;border-radius:999px;background:var(--cta);color:var(--white);font-size:17px;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.fab svg{width:22px;height:22px}
+
+/* ---------- 底部滑出面板（表單、明細） ---------- */
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(51,51,51,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet-panel{background:var(--bg);width:100%;max-width:480px;height:94vh;height:94dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.sheet-panel{animation:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--white);border-radius:18px 18px 0 0}
+.sheet-head h2{margin:0;font-size:19px}
+.icon-btn{width:44px;height:44px;border:0;border-radius:12px;background:var(--gray);display:flex;align-items:center;justify-content:center}
+.icon-btn svg{width:22px;height:22px}
+.sheet-body{flex:1;overflow-y:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.sheet-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}
+
+/* 表單 */
+.field{margin-bottom:18px}
+.field > label,.field > .lab{display:block;font-weight:500;margin-bottom:6px}
+.field .num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;align-items:center;justify-content:center;margin-right:6px;vertical-align:1px}
+.req{color:var(--cta);font-size:14px;margin-left:4px}
+select,input[type=text],input[type=number],input[type=search],textarea{
+  width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);font-size:16px;line-height:1.5}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}
+textarea{min-height:88px;resize:vertical}
+select:focus,input:focus,textarea:focus,button:focus-visible{outline:3px solid rgba(30,91,148,.35);outline-offset:1px;border-color:var(--blue)}
+.sub-field{margin-top:10px;padding-left:12px;border-left:3px solid var(--gray)}
+.hint{font-size:14px;color:var(--muted);margin-top:4px}
+.amount-row{display:grid;grid-template-columns:1fr 120px;gap:10px}
+
+/* 自製類別下拉選單（可顯示圖示） */
+.dd{position:relative}
+.dd-btn{width:100%;min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 40px 8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;text-align:left}
+.dd-btn .ph{color:var(--muted)}
+.dd-ico{width:30px;height:30px;border-radius:9px;background:#E3EDE6;color:var(--green);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.dd-ico svg{width:20px;height:20px}
+.dd-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;margin:0;padding:6px;list-style:none;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.10);max-height:340px;overflow-y:auto}
+.dd-list li{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 8px;border-radius:9px}
+.dd-list li[aria-selected="true"]{background:var(--gray);font-weight:700}
+.dd-list li:active{background:var(--gray)}
+
+/* 分帳 */
+.split-list{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.sp-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-height:52px;border-top:1px solid var(--gray)}
+.sp-row:first-child{border-top:0}
+.sp-row input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
+.sp-row input[type=number]{width:110px;min-height:42px;text-align:right}
+.sp-row .pv{font-size:14px;color:var(--muted);min-width:76px;text-align:right}
+.sp-name{display:flex;align-items:center;gap:6px}
+.sp-tools{display:flex;gap:8px;margin:8px 0}
+.link-btn{border:0;background:none;color:var(--blue);padding:6px 2px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.add-proxy{display:flex;gap:8px;margin-top:10px}
+.add-proxy input{flex:1}
+.split-status{margin-top:8px;font-size:15px}
+
+/* 相機 */
+.cam{display:flex;align-items:center;gap:12px}
+.cam-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--blue);background:var(--white);color:var(--blue);font-weight:500}
+.cam-btn svg{width:22px;height:22px}
+.thumb{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--gray)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(51,51,51,.75);color:#fff;font-size:15px;line-height:1}
+
+/* 按鈕 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--white);font-size:16px;font-weight:500}
+.btn.primary{background:var(--cta);border-color:var(--cta);color:#fff;width:100%;font-size:17px;font-weight:700}
+.btn.primary:disabled{background:#E7B3AF;border-color:#E7B3AF}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{color:var(--cta);border-color:var(--cta)}
+.btn.block{width:100%}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn-row .btn{flex:1}
+.invalid-msg{font-size:14px;color:var(--cta);text-align:center;margin-bottom:8px;min-height:1.4em}
+
+/* 明細 */
+.dl{display:grid;grid-template-columns:96px 1fr;gap:8px 12px;margin:0}
+.dl dt{color:var(--muted)}
+.dl dd{margin:0;word-break:break-word}
+.photo-full{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.viewer{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:16px}
+.viewer img{max-width:100%;max-height:100%;border-radius:8px}
+
+/* 提示訊息 */
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);z-index:80;background:var(--text);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;max-width:90vw;text-align:center}
+.banner{background:#FBEDEC;border:1px solid #F0C9C6;color:var(--text);border-radius:12px;padding:10px 12px;font-size:15px;margin-bottom:14px}
+.banner.info{background:#E8F0F7;border-color:#C7D8EA}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 首頁插畫 ================= -->
+  <header class="hero" aria-label="東京、藏王、富士山插畫">
+    <svg viewBox="0 0 360 200" role="img" aria-label="富士山、鳥居、五重塔、達摩、燈籠與櫻花">
+      <rect width="360" height="200" fill="#DCE8F3"/>
+      <!-- 雲 -->
+      <g class="cloud"><g fill="#FFFFFF"><ellipse cx="62" cy="52" rx="22" ry="9"/><ellipse cx="80" cy="46" rx="16" ry="10"/><ellipse cx="96" cy="53" rx="15" ry="7"/></g></g>
+      <g class="cloud c2"><g fill="#FFFFFF"><ellipse cx="262" cy="40" rx="18" ry="7"/><ellipse cx="278" cy="35" rx="13" ry="8"/><ellipse cx="292" cy="41" rx="13" ry="6"/></g></g>
+      <!-- 富士山 -->
+      <polygon points="96,172 180,60 264,172" fill="#1E5B94"/>
+      <polygon points="157,91 180,60 203,91 195,86 188,95 180,87 172,95 165,86" fill="#FFFFFF"/>
+      <!-- 地面 -->
+      <path d="M0 172 Q90 156 180 170 T360 166 V200 H0Z" fill="#4A7C59"/>
+      <path d="M0 186 H360 V200 H0Z" fill="#E6E6E0"/>
+      <!-- 鳥居 -->
+      <g>
+        <rect x="52" y="108" width="7" height="72" fill="#C8553D"/>
+        <rect x="83" y="108" width="7" height="72" fill="#C8553D"/>
+        <rect x="42" y="103" width="58" height="6" fill="#C8553D"/>
+        <path d="M36 98 Q71 92 106 98 L104 104 Q71 99 38 104Z" fill="#333333"/>
+        <rect x="46" y="118" width="50" height="6" fill="#C8553D"/>
+        <rect x="67" y="108" width="8" height="10" fill="#333333"/>
+      </g>
+      <!-- 五重塔 -->
+      <g>
+        <rect x="294" y="64" width="2" height="23" fill="#333333"/>
+        <circle cx="295" cy="70" r="2.2" fill="#333333"/><circle cx="295" cy="76" r="2.2" fill="#333333"/><circle cx="295" cy="82" r="2.2" fill="#333333"/>
+        <rect x="288" y="94" width="14" height="10" fill="#D25F57"/><path d="M279 94 L311 94 L305 87 L285 87Z" fill="#333333"/>
+        <rect x="286" y="111" width="18" height="10" fill="#D25F57"/><path d="M276 111 L314 111 L307 104 L283 104Z" fill="#333333"/>
+        <rect x="284" y="128" width="22" height="10" fill="#D25F57"/><path d="M273 128 L317 128 L309 121 L281 121Z" fill="#333333"/>
+        <rect x="282" y="145" width="26" height="10" fill="#D25F57"/><path d="M270 145 L320 145 L311 138 L279 138Z" fill="#333333"/>
+        <rect x="280" y="162" width="30" height="18" fill="#D25F57"/><path d="M267 162 L323 162 L313 155 L277 155Z" fill="#333333"/>
+        <rect x="291" y="168" width="8" height="12" fill="#333333"/>
+      </g>
+      <!-- 燈籠 -->
+      <path d="M112 16 Q180 36 248 16" fill="none" stroke="#333333" stroke-width="1.5"/>
+      <g transform="translate(150,25)"><g class="lantern-swing">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#333333" stroke-width="1.5"/>
+        <rect x="-5" y="5" width="10" height="3" fill="#333333"/>
+        <ellipse cx="0" cy="18" rx="9" ry="11" fill="#D25F57"/>
+        <path d="M-9 15 H9 M-9 21 H9" stroke="#B84D46" stroke-width="1"/>
+        <rect x="-5" y="28" width="10" height="3" fill="#333333"/>
+        <line x1="0" y1="31" x2="0" y2="37" stroke="#D25F57" stroke-width="2"/>
+      </g></g>
+      <g transform="translate(212,26)"><g class="lantern-swing l2">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="#333333" stroke-width="1.5"/>
+        <rect x="-5" y="5" width="10" height="3" fill="#333333"/>
+        <ellipse cx="0" cy="18" rx="9" ry="11" fill="#D25F57"/>
+        <path d="M-9 15 H9 M-9 21 H9" stroke="#B84D46" stroke-width="1"/>
+        <rect x="-5" y="28" width="10" height="3" fill="#333333"/>
+        <line x1="0" y1="31" x2="0" y2="37" stroke="#D25F57" stroke-width="2"/>
+      </g></g>
+      <!-- 櫻花枝 -->
+      <path d="M0 8 Q30 14 58 30 M24 16 Q22 28 12 36" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#F2B8C6">
+        <g transform="translate(40,22)"><circle cx="0" cy="-4" r="3.4"/><circle cx="3.8" cy="-1.2" r="3.4"/><circle cx="2.4" cy="3.3" r="3.4"/><circle cx="-2.4" cy="3.3" r="3.4"/><circle cx="-3.8" cy="-1.2" r="3.4"/><circle r="1.6" fill="#FFFFFF"/></g>
+        <g transform="translate(58,31)"><circle cx="0" cy="-4" r="3.4"/><circle cx="3.8" cy="-1.2" r="3.4"/><circle cx="2.4" cy="3.3" r="3.4"/><circle cx="-2.4" cy="3.3" r="3.4"/><circle cx="-3.8" cy="-1.2" r="3.4"/><circle r="1.6" fill="#FFFFFF"/></g>
+        <g transform="translate(13,37)"><circle cx="0" cy="-4" r="3.4"/><circle cx="3.8" cy="-1.2" r="3.4"/><circle cx="2.4" cy="3.3" r="3.4"/><circle cx="-2.4" cy="3.3" r="3.4"/><circle cx="-3.8" cy="-1.2" r="3.4"/><circle r="1.6" fill="#FFFFFF"/></g>
+        <g transform="translate(18,11)"><circle cx="0" cy="-3" r="2.6"/><circle cx="2.9" cy="-.9" r="2.6"/><circle cx="1.8" cy="2.5" r="2.6"/><circle cx="-1.8" cy="2.5" r="2.6"/><circle cx="-2.9" cy="-.9" r="2.6"/><circle r="1.2" fill="#FFFFFF"/></g>
+      </g>
+      <!-- 達摩 -->
+      <g transform="translate(214,168)"><g class="daruma-wobble">
+        <ellipse cx="0" cy="0" rx="16" ry="18" fill="#D25F57"/>
+        <ellipse cx="0" cy="-4" rx="10" ry="8" fill="#FFFFFF"/>
+        <circle cx="-4" cy="-5" r="1.8" fill="#333333"/><circle cx="4" cy="-5" r="1.8" fill="#333333"/>
+        <path d="M-7 -9 Q-4 -11 -1 -9 M1 -9 Q4 -11 7 -9" stroke="#333333" stroke-width="1.2" fill="none"/>
+        <path d="M-3 0 Q0 2 3 0" stroke="#333333" stroke-width="1.2" fill="none"/>
+        <path d="M-8 9 Q0 14 8 9" stroke="#F2C14E" stroke-width="2" fill="none"/>
+      </g></g>
+      <!-- 飄落花瓣 -->
+      <g transform="translate(90,20)"><path class="petal" style="animation-delay:0s;--rest:40px" d="M0 0 C3 -4 8 -2 6 3 C4 7 -1 6 0 0Z" fill="#F2B8C6"/></g>
+      <g transform="translate(150,0)"><path class="petal" style="animation-delay:-3s;--rest:110px" d="M0 0 C3 -4 8 -2 6 3 C4 7 -1 6 0 0Z" fill="#F2B8C6"/></g>
+      <g transform="translate(240,10)"><path class="petal" style="animation-delay:-6s;--rest:70px" d="M0 0 C3 -4 8 -2 6 3 C4 7 -1 6 0 0Z" fill="#F2B8C6"/></g>
+      <g transform="translate(320,0)"><path class="petal" style="animation-delay:-1.5s;--rest:120px" d="M0 0 C3 -4 8 -2 6 3 C4 7 -1 6 0 0Z" fill="#F2B8C6"/></g>
+      <g transform="translate(60,40)"><path class="petal" style="animation-delay:-8s;--rest:20px" d="M0 0 C3 -4 8 -2 6 3 C4 7 -1 6 0 0Z" fill="#F2B8C6"/></g>
+      <g transform="translate(200,30)"><path class="petal" style="animation-delay:-4.5s;--rest:90px" d="M0 0 C3 -4 8 -2 6 3 C4 7 -1 6 0 0Z" fill="#F2B8C6"/></g>
+    </svg>
+    <div class="hero-text">
+      <h1 id="tripTitle">東京・藏王・富士山 九天八夜</h1>
+      <div class="hero-meta">
+        <span id="tripDates">2027/1/15 – 1/24</span>
+        <span id="countInfo"></span>
+        <span class="pill" id="syncPill"><span class="dot"></span><span id="syncText">載入中…</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 支出總覽 ================= -->
+    <section class="page" id="page-overview" aria-labelledby="h-ov">
+      <h2 id="h-ov">支出總覽</h2>
+      <div class="chips" id="ovPeople" role="group" aria-label="選擇查看對象"></div>
+      <div class="seg" id="ovCur" role="group" aria-label="選擇幣別"></div>
+      <div id="ovBody"></div>
+    </section>
+
+    <!-- ================= 結算 ================= -->
+    <section class="page" id="page-settle" aria-labelledby="h-st">
+      <h2 id="h-st">結算：誰轉給誰</h2>
+      <div id="stBody"></div>
+    </section>
+
+    <!-- ================= 記帳帳目 ================= -->
+    <section class="page" id="page-ledger" aria-labelledby="h-lg">
+      <h2 id="h-lg">記帳帳目</h2>
+      <div class="filters">
+        <label class="sr-only" for="fDate">篩選日期</label>
+        <select id="fDate"></select>
+        <label class="sr-only" for="fCat">篩選類別</label>
+        <select id="fCat"></select>
+        <label class="sr-only" for="fPayer">篩選付款人</label>
+        <select id="fPayer"></select>
+      </div>
+      <div id="lgBody"></div>
+
+      <h2 style="margin-top:28px">設定與備份</h2>
+      <div id="settingsBody"></div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" type="button" aria-label="記一筆帳">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>記一筆
+  </button>
+
+  <nav class="nav" aria-label="主要分頁">
+    <div class="nav-inner">
+      <button type="button" data-nav="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>支出總覽</button>
+      <button type="button" data-nav="settle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>結算</button>
+      <button type="button" data-nav="ledger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>記帳帳目</button>
+    </div>
+  </nav>
+</div>
+
+<!-- 記一筆帳表單 -->
+<div class="sheet" id="formSheet" hidden role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2 id="formTitle">記一筆帳</h2>
+      <button class="icon-btn" type="button" data-close="formSheet" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sheet-body" id="formBody"></div>
+    <div class="sheet-foot">
+      <div class="invalid-msg" id="invalidMsg" aria-live="polite"></div>
+      <button class="btn primary" id="saveBtn" type="button">儲存這筆帳</button>
+    </div>
+  </div>
+</div>
+
+<!-- 帳目明細 -->
+<div class="sheet" id="detailSheet" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2 id="detailTitle">帳目明細</h2>
+      <button class="icon-btn" type="button" data-close="detailSheet" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sheet-body" id="detailBody"></div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" hidden><img id="viewerImg" alt="發票明細照片"></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+/* ============================================================
+   【旅程設定】日後要改成員、日期、選項，改這裡就好
+   ============================================================ */
+const TRIP = {
+  title: '東京・藏王・富士山 九天八夜',
+  startDate: '2027-01-15',
+  endDate: '2027-01-24',
+  dateNotes: { '2027-01-15': '出發日・機場' }
+};
+const MEMBERS = ['德德', '冠冠', '米米', '楷傑', '大奶', '佩汝'];
+const PAY_METHODS = [
+  { id: 'cash', label: '現金' },
+  { id: 'card', label: '信用卡' },
+  { id: 'ic',   label: '交通卡' }
+];
+const BANKS = ['聯邦', '台新', '國泰', '中信', '玉山'];
+const CATEGORIES = [
+  { id: 'transport', label: '交通' },
+  { id: 'lodging',   label: '住宿' },
+  { id: 'food',      label: '餐飲' },
+  { id: 'ticket',    label: '景點門票' },
+  { id: 'shrine',    label: '神社商品' },
+  { id: 'souvenir',  label: '伴手禮' },
+  { id: 'proxy',     label: '代購' },
+  { id: 'shopping',  label: '購物' },
+  { id: 'other',     label: '其他' }
+];
+const TRANSPORT_ITEMS = ['JR', '新幹線', '地下鐵', '私鐵', 'Uber', '計程車', '巴士', '其他'];
+const CURRENCIES = [
+  { id: 'JPY', label: '日幣', symbol: '¥' },
+  { id: 'TWD', label: '台幣', symbol: 'NT$' }
+];
+const DEFAULT_RATE = 0.21; // 【示範值】1 日圓換多少台幣，可在「設定與備份」修改
+
+/* ============================================================
+   【雲端同步設定】Firebase
+   - 留空（null）＝單機模式：資料只存在這支手機
+   - 貼上 Firebase 專案的設定後＝六人共用、即時同步
+   - TRIP_CODE 是這趟旅程在資料庫裡的代號，請勿外流
+   ============================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCIKM4SQeN8xVKB6f9QzkzjemIO2hbu3pc",
+  authDomain: "tokyo-trip-2027-e0639.firebaseapp.com",
+  projectId: "tokyo-trip-2027-e0639",
+  storageBucket: "tokyo-trip-2027-e0639.firebasestorage.app",
+  messagingSenderId: "58009821126",
+  appId: "1:58009821126:web:1e5d4bb03cc74231335cc7"
+};
+/* 範例：
+const FIREBASE_CONFIG = {
+  apiKey: "……",
+  authDomain: "……firebaseapp.com",
+  projectId: "……",
+  storageBucket: "……",
+  messagingSenderId: "……",
+  appId: "……"
+};
+*/
+const TRIP_CODE = 'tokyo2027-q8h3vz6m2kx9p4ra';
+const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
+
+/* ============================================================
+   【示範資料】只用來展示功能，不會存進資料庫。
+   在「設定與備份」按「隱藏示範資料」即可全部隱藏；要整段刪除也可以。
+   ============================================================ */
+const DEMO_PROXIES = ['阿姨（示範）'];
+const DEMO_EXPENSES = [
+  { id:'demo1', demo:true, date:'2027-01-15', cat:'food', item:'桃園機場晚餐', pay:'cash', bank:'', payer:'德德', amount:1800, cur:'TWD', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】搭 IT216 前在機場吃晚餐', createdAt:1 },
+  { id:'demo2', demo:true, date:'2027-01-16', cat:'transport', item:'私鐵', pay:'ic', bank:'', payer:'冠冠', amount:15480, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】機場到市區', createdAt:2 },
+  { id:'demo3', demo:true, date:'2027-01-16', cat:'lodging', item:'新宿飯店 3 晚', pay:'card', bank:'玉山', payer:'米米', amount:180000, cur:'JPY', mode:'ratio', vals:{德德:2,冠冠:2,米米:1,楷傑:1,大奶:1,佩汝:1}, note:'【示範資料】比例分帳：雙人房 2 份、四人房 1 份', createdAt:3 },
+  { id:'demo4', demo:true, date:'2027-01-17', cat:'ticket', item:'澀谷 SKY 門票', pay:'card', bank:'台新', payer:'楷傑', amount:12000, cur:'JPY', mode:'amount', vals:{德德:3000,冠冠:3000,楷傑:3000,大奶:3000}, note:'【示範資料】指定金額：只有四人去', createdAt:4 },
+  { id:'demo5', demo:true, date:'2027-01-18', cat:'transport', item:'新幹線', pay:'card', bank:'國泰', payer:'大奶', amount:69000, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】東京 → 山形', createdAt:5 },
+  { id:'demo6', demo:true, date:'2027-01-19', cat:'shrine', item:'藏王御守', pay:'cash', bank:'', payer:'佩汝', amount:1500, cur:'JPY', mode:'amount', vals:{佩汝:1500}, note:'【示範資料】', createdAt:6 },
+  { id:'demo7', demo:true, date:'2027-01-19', cat:'proxy', item:'藏王樹冰餅乾', proxyFor:'阿姨（示範）', pay:'cash', bank:'', payer:'冠冠', amount:2400, cur:'JPY', mode:'amount', vals:{'阿姨（示範）':2400}, note:'【示範資料】代購：由阿姨直接付給冠冠', createdAt:7 },
+  { id:'demo8', demo:true, date:'2027-01-21', cat:'food', item:'河口湖餺飥麵', pay:'cash', bank:'', payer:'德德', amount:9600, cur:'JPY', mode:'equal', vals:{德德:true,冠冠:true,米米:true,楷傑:true,大奶:true,佩汝:true}, note:'【示範資料】', createdAt:8 },
+  { id:'demo9', demo:true, date:'2027-01-22', cat:'souvenir', item:'東京香蕉', pay:'card', bank:'中信', payer:'米米', amount:4320, cur:'JPY', mode:'amount', vals:{米米:4320}, note:'【示範資料】', createdAt:9 }
+];
+
+/* ============================================================
+   圖示（單色線條 SVG）
+   ============================================================ */
+const ICONS = {
+  transport:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 14h.01M15 14h.01M8 21l2-4M16 21l-2-4"/></svg>',
+  lodging:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 12 4l10 7"/><path d="M4 9.5V20h16V9.5"/><path d="M10 20v-5h4v5"/></svg>',
+  food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M14 3 9 10M19 4l-6 6"/></svg>',
+  ticket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3Z" transform="translate(0 -1)"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>',
+  shrine:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z"/><path d="M7 8l5-3 5 3M12 2v3M10 12h4M10 15h4"/></svg>',
+  souvenir:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6-.5 6-1.5S14 5 12 9Z"/></svg>',
+  proxy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12l-1 13H5Z"/><path d="M7 8V6a3 3 0 0 1 6 0v2"/><path d="M16 14h6M19 11l3 3-3 3"/></svg>',
+  shopping:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  other:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+  photo:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></svg>'
+};
+
+/* ============================================================
+   工具
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const sum = arr => arr.reduce((a, b) => a + b, 0);
+const WEEK = ['日','一','二','三','四','五','六'];
+const curOf = id => CURRENCIES.find(c => c.id === id) || CURRENCIES[0];
+const catOf = id => CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+const fmt = (n, cur) => curOf(cur).symbol + Math.round(n).toLocaleString('zh-TW');
+const isMember = n => MEMBERS.includes(n);
+
+function buildDates(){
+  const out = [];
+  const d = new Date(TRIP.startDate + 'T00:00:00Z'), end = new Date(TRIP.endDate + 'T00:00:00Z');
+  while (d <= end){
+    const iso = d.toISOString().slice(0, 10);
+    const label = `${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}（${WEEK[d.getUTCDay()]}）`;
+    out.push({ iso, label, note: TRIP.dateNotes[iso] || '' });
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return out;
+}
+const DATES = buildDates();
+const dateLabel = iso => { const d = DATES.find(x => x.iso === iso); return d ? d.label + (d.note ? ' ' + d.note : '') : iso; };
+const shortDate = iso => { const d = DATES.find(x => x.iso === iso); return d ? d.label : iso; };
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2200);
+}
+
+/* ============================================================
+   狀態
+   ============================================================ */
+const DEFAULT_META = { proxies: [], demoHidden: false, rate: DEFAULT_RATE, paid: {} };
+const S = {
+  expenses: [],
+  meta: { ...DEFAULT_META },
+  view: 'overview',
+  ovPerson: 'all',
+  ovCur: 'JPY',
+  f: { date: '', cat: '', payer: '' },
+  sync: { mode: 'local', state: 'ok' },
+  ready: false
+};
+
+function allExpenses(){
+  return S.meta.demoHidden ? S.expenses : [...S.expenses, ...DEMO_EXPENSES];
+}
+function allProxies(){
+  const list = [...(S.meta.proxies || [])];
+  if (!S.meta.demoHidden) DEMO_PROXIES.forEach(p => { if (!list.includes(p)) list.push(p); });
+  return list;
+}
+
+/* 每筆帳每人應分攤金額（整數；除不盡的零頭由付款人吸收） */
+function computeShares(e){
+  const amt = Math.round(Number(e.amount) || 0);
+  const res = {};
+  const vals = e.vals || {};
+  if (e.mode === 'amount'){
+    for (const [k, v] of Object.entries(vals)){ const n = Math.round(Number(v) || 0); if (n > 0) res[k] = n; }
+    return res;
+  }
+  const w = {};
+  for (const [k, v] of Object.entries(vals)){
+    const x = e.mode === 'equal' ? (v ? 1 : 0) : Math.max(0, Number(v) || 0);
+    if (x > 0) w[k] = x;
+  }
+  const keys = Object.keys(w), total = sum(Object.values(w));
+  if (!total || !amt) return res;
+  let alloc = 0;
+  keys.forEach(k => { res[k] = Math.floor(amt * w[k] / total); alloc += res[k]; });
+  const prio = keys.includes(e.payer) ? [e.payer, ...keys.filter(k => k !== e.payer)] : keys;
+  let rem = amt - alloc, i = 0;
+  while (rem > 0){ res[prio[i % prio.length]]++; rem--; i++; }
+  return res;
+}
+function splitSummary(e){
+  const sh = computeShares(e), n = Object.keys(sh).length;
+  const m = { equal: '均分', ratio: '比例', amount: '指定金額' }[e.mode] || '';
+  return `${m} ${n} 人`;
+}
+function payLabel(e){
+  if (e.pay === 'card') return '信用卡' + (e.bank ? '・' + e.bank : '');
+  return (PAY_METHODS.find(p => p.id === e.pay) || {}).label || '';
+}
+
+/* ============================================================
+   儲存層：單機（localStorage + IndexedDB）或 Firebase
+   ============================================================ */
+const LS = { exp: 'tj_expenses_v1', meta: 'tj_meta_v1', draft: 'tj_draft_v1', lastPayer: 'tj_last_payer', lastDate: 'tj_last_date' };
+
+const idb = {
+  db: null,
+  open(){
+    if (this.db) return Promise.resolve(this.db);
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('tj_photos', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('photos');
+      r.onsuccess = () => { this.db = r.result; res(this.db); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  async tx(mode, fn){
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const t = db.transaction('photos', mode), st = t.objectStore('photos');
+      const r = fn(st);
+      t.oncomplete = () => res(r && r.result);
+      t.onerror = () => rej(t.error);
+    });
+  },
+  get(id){ return this.tx('readonly', st => st.get(id)); },
+  put(id, data){ return this.tx('readwrite', st => st.put(data, id)); },
+  del(id){ return this.tx('readwrite', st => st.delete(id)); }
+};
+
+const store = {
+  /* 單機模式（預設） */
+  async init(){
+    try { S.expenses = JSON.parse(localStorage.getItem(LS.exp) || '[]'); } catch { S.expenses = []; }
+    try { S.meta = { ...DEFAULT_META, ...JSON.parse(localStorage.getItem(LS.meta) || '{}') }; } catch {}
+    S.sync = { mode: 'local', state: 'ok' };
+  },
+  persistLocal(){
+    localStorage.setItem(LS.exp, JSON.stringify(S.expenses));
+    localStorage.setItem(LS.meta, JSON.stringify(S.meta));
+  },
+  async saveExpense(e){
+    const i = S.expenses.findIndex(x => x.id === e.id);
+    if (i >= 0) S.expenses[i] = e; else S.expenses.push(e);
+    this.persistLocal(); render();
+  },
+  async deleteExpense(id){
+    S.expenses = S.expenses.filter(x => x.id !== id);
+    this.persistLocal(); render();
+  },
+  async saveMeta(patch){
+    const next = { ...S.meta, ...patch };
+    if (patch.paid) next.paid = { ...S.meta.paid, ...patch.paid };
+    S.meta = next; this.persistLocal(); render();
+  },
+  async addProxy(name){ if (!S.meta.proxies.includes(name)) await this.saveMeta({ proxies: [...S.meta.proxies, name] }); },
+  async removeProxy(name){ await this.saveMeta({ proxies: S.meta.proxies.filter(p => p !== name) }); },
+  getPhoto: id => idb.get(id),
+  putPhoto: (id, data) => idb.put(id, data),
+  delPhoto: id => idb.del(id)
+};
+
+async function initFirebase(){
+  S.sync = { mode: 'cloud', state: 'wait' };
+  renderSync();
+  const appMod = await import(FIREBASE_SDK + '/firebase-app.js');
+  const fs = await import(FIREBASE_SDK + '/firebase-firestore.js');
+  const app = appMod.initializeApp(FIREBASE_CONFIG);
+  let db;
+  try {
+    db = fs.initializeFirestore(app, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) });
+  } catch (err) { db = fs.getFirestore(app); }
+  const expCol = fs.collection(db, 'trips', TRIP_CODE, 'expenses');
+  const metaDoc = fs.doc(db, 'trips', TRIP_CODE, 'meta', 'settings');
+  const photoDoc = id => fs.doc(db, 'trips', TRIP_CODE, 'photos', id);
+  const onErr = err => { console.error(err); S.sync.state = 'off'; S.sync.error = '無法連上雲端資料庫，請檢查網路或 Firebase 設定'; renderSync(); };
+
+  fs.onSnapshot(expCol, { includeMetadataChanges: true }, snap => {
+    S.expenses = snap.docs.map(d => d.data());
+    S.sync.state = snap.metadata.hasPendingWrites ? 'wait' : (snap.metadata.fromCache ? 'off' : 'ok');
+    S.ready = true;
+    render();
+  }, onErr);
+  fs.onSnapshot(metaDoc, snap => {
+    if (snap.exists()) S.meta = { ...DEFAULT_META, ...snap.data() };
+    render();
+  }, onErr);
+
+  const fire = p => p.catch(onErr); // 離線時寫入會先存在手機，連線後自動上傳
+  store.saveExpense = async e => { fire(fs.setDoc(fs.doc(expCol, e.id), e)); };
+  store.deleteExpense = async id => { fire(fs.deleteDoc(fs.doc(expCol, id))); };
+  store.saveMeta = async patch => { fire(fs.setDoc(metaDoc, patch, { merge: true })); };
+  store.addProxy = async name => { fire(fs.setDoc(metaDoc, { proxies: fs.arrayUnion(name) }, { merge: true })); };
+  store.removeProxy = async name => { fire(fs.setDoc(metaDoc, { proxies: fs.arrayRemove(name) }, { merge: true })); };
+  store.getPhoto = async id => { const s = await fs.getDoc(photoDoc(id)); return s.exists() ? s.data().data : null; };
+  store.putPhoto = async (id, data) => { fire(fs.setDoc(photoDoc(id), { data })); };
+  store.delPhoto = async id => { fire(fs.deleteDoc(photoDoc(id))); };
+}
+
+/* ============================================================
+   畫面：共用
+   ============================================================ */
+function renderSync(){
+  const pill = $('#syncPill'), txt = $('#syncText');
+  pill.className = 'pill';
+  if (S.sync.mode === 'local'){ pill.classList.add('wait'); txt.textContent = '單機模式'; return; }
+  if (S.sync.state === 'ok'){ pill.classList.add('ok'); txt.textContent = '已同步'; }
+  else if (S.sync.state === 'wait'){ pill.classList.add('wait'); txt.textContent = '同步中…'; }
+  else { pill.classList.add('off'); txt.textContent = navigator.onLine ? '連線中斷' : '離線，連線後自動上傳'; }
+}
+
+function render(){
+  renderSync();
+  const real = S.expenses.length;
+  $('#countInfo').textContent = `已記 ${real} 筆`;
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + S.view));
+  document.querySelectorAll('[data-nav]').forEach(b => { if (b.dataset.nav === S.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (S.view === 'overview') renderOverview();
+  if (S.view === 'settle') renderSettle();
+  if (S.view === 'ledger') renderLedger();
+}
+
+const catIcon = id => `<span class="cat-ico" aria-hidden="true">${ICONS[id] || ICONS.other}</span>`;
+const demoTag = e => e.demo ? '<span class="tag-demo">示範</span>' : '';
+
+/* ============================================================
+   支出總覽
+   ============================================================ */
+function renderOverview(){
+  const people = ['all', ...MEMBERS, ...allProxies()];
+  if (!people.includes(S.ovPerson)) S.ovPerson = 'all';
+  $('#ovPeople').innerHTML = people.map(p =>
+    `<button class="chip" type="button" data-person="${esc(p)}" aria-pressed="${S.ovPerson === p}">${p === 'all' ? '全部人' : esc(p)}</button>`).join('');
+  const curs = [...CURRENCIES.map(c => ({ id: c.id, label: c.label })), { id: 'MIX', label: '換算台幣合計' }];
+  $('#ovCur').innerHTML = curs.map(c =>
+    `<button type="button" data-ovcur="${c.id}" aria-pressed="${S.ovCur === c.id}">${c.label}</button>`).join('');
+
+  const rate = Number(S.meta.rate) || DEFAULT_RATE;
+  const mix = S.ovCur === 'MIX';
+  const outCur = mix ? 'TWD' : S.ovCur;
+  const conv = (n, cur) => mix ? (cur === 'JPY' ? n * rate : n) : n;
+  const exps = allExpenses().filter(e => mix || e.cur === S.ovCur);
+  const person = S.ovPerson;
+
+  const byCat = {}, byDay = {};
+  let total = 0, paid = 0;
+  for (const e of exps){
+    let v;
+    if (person === 'all') v = conv(e.amount, e.cur);
+    else {
+      v = conv(computeShares(e)[person] || 0, e.cur);
+      if (e.payer === person) paid += conv(e.amount, e.cur);
+    }
+    if (!v) continue;
+    byCat[e.cat] = (byCat[e.cat] || 0) + v;
+    byDay[e.date] = (byDay[e.date] || 0) + v;
+    total += v;
+  }
+
+  let html = '';
+  if (mix) html += `<div class="banner info">日幣以 1 日圓 = ${rate} 台幣換算（可在「記帳帳目 › 設定與備份」修改）。</div>`;
+  html += `<div class="card"><div class="muted small">${person === 'all' ? '全部人的總花費' : esc(person) + ' 應分攤（真正花了多少）'}</div>
+    <div class="big-num">${fmt(total, outCur)}</div>`;
+  if (person !== 'all'){
+    const isProxy = !isMember(person);
+    html += `<div class="kpis">
+      <div class="kpi"><div class="lab">應分攤</div><div class="val">${fmt(total, outCur)}</div></div>
+      <div class="kpi"><div class="lab">${isProxy ? '代購對象' : '已代墊（幫大家付）'}</div><div class="val">${isProxy ? '—' : fmt(paid, outCur)}</div></div></div>`;
+  } else {
+    html += `<div class="muted small" style="margin-top:4px">共 ${exps.length} 筆・每人平均 ${fmt(total / MEMBERS.length, outCur)}</div>`;
+  }
+  html += `</div>`;
+
+  html += `<div class="card"><h3>各類別花費</h3>`;
+  const cats = CATEGORIES.filter(c => byCat[c.id]).sort((a, b) => byCat[b.id] - byCat[a.id]);
+  if (!cats.length) html += `<div class="empty">還沒有這個幣別的花費</div>`;
+  for (const c of cats){
+    const v = byCat[c.id], pct = total ? Math.round(v / total * 100) : 0;
+    html += `<div class="cat-row">${catIcon(c.id)}<div>${c.label}</div>
+      <div class="cat-amt">${fmt(v, outCur)}<span class="cat-pct">${pct}%</span></div>
+      <div class="bar"><i style="width:${Math.max(2, pct)}%"></i></div></div>`;
+  }
+  html += `</div>`;
+
+  const days = DATES.filter(d => byDay[d.iso]);
+  if (days.length){
+    html += `<div class="card"><h3>每日花費</h3>`;
+    for (const d of days) html += `<div class="day-row"><span>${d.label}${d.note ? ' <span class="muted small">' + esc(d.note) + '</span>' : ''}</span><b>${fmt(byDay[d.iso], outCur)}</b></div>`;
+    html += `</div>`;
+  }
+  $('#ovBody').innerHTML = html;
+}
+
+/* ============================================================
+   結算：誰轉給誰（各幣別分開）
+   ============================================================ */
+function settle(cur){
+  const net = {}; MEMBERS.forEach(m => net[m] = 0);
+  const proxyDebts = {};
+  for (const e of allExpenses().filter(x => x.cur === cur)){
+    const sh = computeShares(e);
+    if (!isMember(e.payer)) continue;
+    net[e.payer] += Math.round(e.amount);
+    for (const [p, a] of Object.entries(sh)){
+      if (isMember(p)) net[p] -= a;
+      else { net[e.payer] -= a; const k = p + '|' + e.payer; proxyDebts[k] = (proxyDebts[k] || 0) + a; } // 代購對象直接付給付款人
+    }
+  }
+  const debt = MEMBERS.filter(m => net[m] < 0).map(m => ({ m, v: -net[m] })).sort((a, b) => b.v - a.v);
+  const cred = MEMBERS.filter(m => net[m] > 0).map(m => ({ m, v: net[m] })).sort((a, b) => b.v - a.v);
+  const transfers = [];
+  let i = 0, j = 0;
+  while (i < debt.length && j < cred.length){
+    const x = Math.min(debt[i].v, cred[j].v);
+    if (x > 0) transfers.push({ from: debt[i].m, to: cred[j].m, amt: x });
+    debt[i].v -= x; cred[j].v -= x;
+    if (debt[i].v === 0) i++;
+    if (cred[j].v === 0) j++;
+  }
+  const proxies = Object.entries(proxyDebts).map(([k, amt]) => { const [from, to] = k.split('|'); return { from, to, amt }; });
+  return { net, transfers, proxies };
+}
+
+function xferRow(t, cur){
+  const key = `${cur}|${t.from}|${t.to}|${t.amt}`;
+  const done = !!(S.meta.paid || {})[key];
+  return `<div class="xfer ${done ? 'done' : ''}">
+    <div class="who"><b>${esc(t.from)}</b><span class="arrow">→</span><b>${esc(t.to)}</b></div>
+    <div class="amt">${fmt(t.amt, cur)}</div>
+    <label class="check"><input type="checkbox" data-paid="${esc(key)}" ${done ? 'checked' : ''}>已轉</label></div>`;
+}
+
+function renderSettle(){
+  let html = '<div class="banner info">依幣別分開結算，台幣與日幣不互相抵銷。勾選「已轉」只是做紀錄，不影響帳目。</div>';
+  let any = false;
+  for (const c of CURRENCIES){
+    if (!allExpenses().some(e => e.cur === c.id)) continue;
+    any = true;
+    const r = settle(c.id);
+    html += `<div class="card"><h3>${c.label}（${c.symbol}）轉帳清單</h3>`;
+    html += r.transfers.length ? r.transfers.map(t => xferRow(t, c.id)).join('') : '<div class="muted">大家都打平了，不用轉帳。</div>';
+    if (r.proxies.length){
+      html += `<h3 style="margin-top:14px">代購款（直接付給付款人）</h3>` + r.proxies.map(t => xferRow(t, c.id)).join('');
+    }
+    html += `</div><div class="card soft"><h3>${c.label}每人淨額</h3><div class="muted small" style="margin-bottom:4px">正數＝該收回，負數＝該付出</div>`;
+    html += MEMBERS.map(m => {
+      const v = r.net[m];
+      return `<div class="net-row"><span>${esc(m)}</span><span class="${v > 0 ? 'pos' : v < 0 ? 'neg' : 'muted'}">${v > 0 ? '+' : v < 0 ? '−' : ''}${fmt(Math.abs(v), c.id)}</span></div>`;
+    }).join('');
+    html += `</div>`;
+  }
+  if (!any) html += '<div class="empty">還沒有任何帳目，點右下角「記一筆」開始吧。</div>';
+  $('#stBody').innerHTML = html;
+}
+
+/* ============================================================
+   記帳帳目
+   ============================================================ */
+function fillFilters(){
+  const keep = (el, html) => { const v = el.value; el.innerHTML = html; el.value = v; if (el.value !== v) el.value = ''; };
+  keep($('#fDate'), '<option value="">全部日期</option>' + DATES.map(d => `<option value="${d.iso}">${d.label.replace(/^2027\//, '')}</option>`).join(''));
+  keep($('#fCat'), '<option value="">全部類別</option>' + CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join(''));
+  keep($('#fPayer'), '<option value="">全部付款人</option>' + MEMBERS.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join(''));
+}
+
+function renderLedger(){
+  fillFilters();
+  const { date, cat, payer } = { date: $('#fDate').value, cat: $('#fCat').value, payer: $('#fPayer').value };
+  const list = allExpenses()
+    .filter(e => (!date || e.date === date) && (!cat || e.cat === cat) && (!payer || e.payer === payer))
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+  let html = '';
+  if (!S.meta.demoHidden) html += `<div class="banner">目前顯示<b>示範資料</b>（標有「示範」字樣），正式記帳前可到下方「設定與備份」隱藏。</div>`;
+  if (!list.length) html += '<div class="empty">沒有符合的帳目</div>';
+  let curDate = '';
+  for (const e of list){
+    if (e.date !== curDate){
+      curDate = e.date;
+      const dayTotals = CURRENCIES.map(c => { const s = sum(list.filter(x => x.date === curDate && x.cur === c.id).map(x => x.amount)); return s ? fmt(s, c.id) : ''; }).filter(Boolean).join('・');
+      html += `<div class="date-head"><span>${esc(dateLabel(curDate))}</span><span>${dayTotals}</span></div>`;
+    }
+    html += `<button type="button" class="exp ${e.demo ? 'demo' : ''}" data-open="${esc(e.id)}">
+      ${catIcon(e.cat)}
+      <div class="grow"><div class="t">${esc(e.item)}${demoTag(e)}${e.photoId ? ' <span class="muted" title="有發票照片">' + ICONS.photo + '</span>' : ''}</div>
+      <div class="s">${esc(e.payer)} 付・${esc(payLabel(e))}・${esc(splitSummary(e))}${e.proxyFor ? '・幫 ' + esc(e.proxyFor) + ' 代購' : ''}</div></div>
+      <div class="a">${fmt(e.amount, e.cur)}<small>${curOf(e.cur).label}</small></div></button>`;
+  }
+  $('#lgBody').innerHTML = html;
+  renderSettings();
+}
+
+function renderSettings(){
+  const usedProxies = new Set(S.expenses.flatMap(e => Object.keys(e.vals || {}).filter(k => !isMember(k))));
+  const cloud = S.sync.mode === 'cloud';
+  $('#settingsBody').innerHTML = `
+    <div class="card">
+      <h3>資料儲存</h3>
+      <p class="small" style="margin:0 0 4px">${cloud
+        ? '雲端同步中：六人打開同一個網址都會看到最新帳目。沒有網路時也能記帳，連線後自動上傳。'
+        : '單機模式：資料只存在這支手機的瀏覽器裡，請記得定期匯出備份。設定 Firebase 後即可六人共用。'}</p>
+    </div>
+    <div class="card">
+      <h3>匯率（換算台幣合計用）</h3>
+      <div class="row"><span class="small">1 日圓 =</span>
+        <input type="number" id="rateInput" inputmode="decimal" step="0.001" min="0" value="${esc(S.meta.rate)}" style="max-width:130px">
+        <span class="small">台幣</span></div>
+    </div>
+    <div class="card">
+      <h3>代購對象</h3>
+      ${(S.meta.proxies || []).length ? S.meta.proxies.map(p => `<div class="net-row"><span>${esc(p)}</span>${usedProxies.has(p)
+        ? '<span class="muted small">已有帳目</span>'
+        : `<button type="button" class="link-btn" data-rmproxy="${esc(p)}">移除</button>`}</div>`).join('') : '<div class="muted small">尚未新增。記帳時選「代購」或在「怎麼分」可新增。</div>'}
+    </div>
+    <div class="card">
+      <h3>示範資料</h3>
+      <p class="small muted" style="margin:0 0 8px">示範資料不會存進資料庫，隱藏後所有人都看不到，也不影響真實帳目。</p>
+      <button type="button" class="btn block ${S.meta.demoHidden ? '' : 'danger'}" id="toggleDemo">${S.meta.demoHidden ? '重新顯示示範資料' : '隱藏示範資料'}</button>
+    </div>
+    <div class="card">
+      <h3>備份</h3>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button type="button" class="btn" id="exportBtn">匯出備份</button>
+        <button type="button" class="btn" id="exportPhotoBtn">匯出（含照片）</button>
+      </div>
+      <button type="button" class="btn block" id="importBtn">匯入備份（合併）</button>
+      <p class="small muted" style="margin:8px 0 0">匯入時同一筆帳以較新的修改為準，不會重複。</p>
+    </div>`;
+}
+
+/* ============================================================
+   明細
+   ============================================================ */
+function openDetail(id){
+  const e = allExpenses().find(x => x.id === id); if (!e) return;
+  const sh = computeShares(e);
+  const c = catOf(e.cat);
+  let html = `<div class="row" style="margin-bottom:14px">${catIcon(e.cat)}<div class="grow">
+      <div style="font-size:19px;font-weight:700;line-height:1.4">${esc(e.item)}${demoTag(e)}</div>
+      <div class="muted small">${c.label}</div></div>
+      <div class="big-num" style="font-size:24px">${fmt(e.amount, e.cur)}</div></div>
+    <div class="card"><dl class="dl">
+      <dt>日期</dt><dd>${esc(dateLabel(e.date))}</dd>
+      <dt>誰付的</dt><dd>${esc(e.payer)}</dd>
+      <dt>支付方式</dt><dd>${esc(payLabel(e))}</dd>
+      <dt>幣別</dt><dd>${curOf(e.cur).label}</dd>
+      ${e.proxyFor ? `<dt>幫誰代購</dt><dd>${esc(e.proxyFor)}</dd>` : ''}
+      <dt>怎麼分</dt><dd>${{ equal: '均分', ratio: '比例', amount: '指定金額' }[e.mode]}</dd>
+      ${e.note ? `<dt>備註</dt><dd>${esc(e.note)}</dd>` : ''}
+    </dl></div>
+    <div class="card"><h3>分給誰</h3>${Object.entries(sh).map(([p, a]) =>
+      `<div class="net-row"><span>${esc(p)}${e.mode === 'ratio' ? ` <span class="muted small">${esc(e.vals[p])} 份</span>` : ''}</span><b>${fmt(a, e.cur)}</b></div>`).join('')}</div>`;
+  if (e.photoId) html += `<div class="card"><h3>發票明細</h3><div id="detailPhoto" class="muted small">照片載入中…</div></div>`;
+  if (e.demo){
+    html += `<div class="banner">這是示範資料，無法編輯。可到「設定與備份」隱藏全部示範資料。</div>`;
+  } else {
+    html += `<div class="btn-row"><button type="button" class="btn blue" data-edit="${esc(e.id)}">編輯</button>
+      <button type="button" class="btn danger" data-del="${esc(e.id)}">刪除</button></div>
+      <div id="delConfirm" hidden class="card" style="margin-top:12px;border-color:var(--cta)">
+        <p style="margin:0 0 10px">確定要刪除「${esc(e.item)}」嗎？刪除後所有人都看不到。</p>
+        <div class="btn-row"><button type="button" class="btn" data-delcancel>先不要</button>
+        <button type="button" class="btn primary" data-delyes="${esc(e.id)}" style="flex:1">確定刪除</button></div></div>`;
+  }
+  $('#detailBody').innerHTML = html;
+  openSheet('detailSheet');
+  if (e.photoId){
+    store.getPhoto(e.photoId).then(data => {
+      const box = $('#detailPhoto'); if (!box) return;
+      if (data){ box.innerHTML = ''; const img = new Image(); img.src = data; img.className = 'photo-full'; img.alt = '發票明細照片'; img.dataset.zoom = '1'; box.appendChild(img); }
+      else box.textContent = '找不到照片（可能尚未上傳完成）';
+    }).catch(() => { const box = $('#detailPhoto'); if (box) box.textContent = '照片載入失敗'; });
+  }
+}
+
+/* ============================================================
+   記一筆帳表單
+   ============================================================ */
+let F = null;          // 表單狀態
+let ddOpen = false;    // 類別選單是否展開
+
+function todayDefault(){
+  const now = new Date(); const iso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  if (DATES.some(d => d.iso === iso)) return iso;
+  const last = localStorage.getItem(LS.lastDate);
+  return DATES.some(d => d.iso === last) ? last : DATES[0].iso;
+}
+function blankForm(){
+  const vals = {}; MEMBERS.forEach(m => vals[m] = true);
+  return { id: null, pay: '', bank: '', payer: localStorage.getItem(LS.lastPayer) || '', cat: '', item: '', proxyFor: '',
+    date: todayDefault(), amount: '', cur: 'JPY', mode: 'equal', vals, note: '', photo: null, autoProxy: false, createdAt: null };
+}
+function saveDraft(){ if (F && !F.id) try { localStorage.setItem(LS.draft, JSON.stringify(F)); } catch { /* 照片太大時略過 */ try { localStorage.setItem(LS.draft, JSON.stringify({ ...F, photo: null })); } catch {} } }
+function clearDraft(){ localStorage.removeItem(LS.draft); }
+
+function openForm(id){
+  let restored = false;
+  if (id){
+    const e = S.expenses.find(x => x.id === id); if (!e) return;
+    F = { ...JSON.parse(JSON.stringify(e)), photo: e.photoId ? { id: e.photoId, data: null } : null, autoProxy: false };
+  } else {
+    const d = localStorage.getItem(LS.draft);
+    if (d){ try { F = { ...blankForm(), ...JSON.parse(d) }; restored = true; } catch { F = blankForm(); } }
+    else F = blankForm();
+  }
+  $('#formTitle').textContent = id ? '編輯帳目' : '記一筆帳';
+  buildForm(restored);
+  closeSheet('detailSheet');
+  openSheet('formSheet');
+  if (F.photo && F.photo.id && !F.photo.data){
+    store.getPhoto(F.photo.id).then(data => { if (F && F.photo && data){ F.photo.data = data; renderPhoto(); } });
+  }
+}
+
+function splitPeople(){
+  const list = [...MEMBERS, ...allProxies()];
+  Object.keys(F.vals || {}).forEach(k => { if (!list.includes(k)) list.push(k); });
+  return list;
+}
+
+function buildForm(restored){
+  ddOpen = false;
+  const opt = (v, l, sel) => `<option value="${esc(v)}" ${sel ? 'selected' : ''}>${esc(l)}</option>`;
+  const isTransport = F.cat === 'transport';
+  const c = F.cat ? catOf(F.cat) : null;
+  let html = '';
+  if (restored) html += `<div class="banner info">已還原上次未完成的草稿。<button type="button" class="link-btn" id="discardDraft">清空重填</button></div>`;
+
+  html += `<div class="field"><label for="fPay"><span class="num">1</span>支付方式<span class="req">必填</span></label>
+    <select id="fPay"><option value="">請選擇</option>${PAY_METHODS.map(p => opt(p.id, p.label, F.pay === p.id)).join('')}</select>
+    ${F.pay === 'card' ? `<div class="sub-field"><label for="fBank" class="small">哪一張信用卡</label>
+      <select id="fBank"><option value="">請選擇銀行</option>${BANKS.map(b => opt(b, b, F.bank === b)).join('')}</select></div>` : ''}</div>`;
+
+  html += `<div class="field"><label for="fPayerSel"><span class="num">2</span>誰付的<span class="req">必填</span></label>
+    <select id="fPayerSel"><option value="">請選擇</option>${MEMBERS.map(m => opt(m, m, F.payer === m)).join('')}</select></div>`;
+
+  html += `<div class="field"><span class="lab" id="catLab"><span class="num">3</span>類別<span class="req">必填</span></span>
+    <div class="dd"><button type="button" class="dd-btn" id="ddBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="catLab ddBtn">
+      ${c ? `<span class="dd-ico">${ICONS[c.id]}</span><span>${c.label}</span>` : '<span class="ph">請選擇</span>'}</button>
+      <ul class="dd-list" id="ddList" role="listbox" hidden>${CATEGORIES.map(x =>
+        `<li role="option" data-cat="${x.id}" aria-selected="${F.cat === x.id}"><span class="dd-ico">${ICONS[x.id]}</span>${x.label}</li>`).join('')}</ul></div></div>`;
+
+  html += `<div class="field"><label for="fItem"><span class="num">4</span>項目<span class="req">必填</span></label>
+    ${isTransport
+      ? `<select id="fItem"><option value="">請選擇交通方式</option>${TRANSPORT_ITEMS.map(t => opt(t, t, F.item === t)).join('')}</select>`
+      : `<input type="text" id="fItem" placeholder="例如：一蘭拉麵、新宿飯店" value="${esc(F.item)}" autocomplete="off">`}
+    ${F.cat === 'proxy' ? `<div class="sub-field"><label for="fProxyFor" class="small">幫誰代購</label>
+      <select id="fProxyFor"><option value="">請選擇代購對象</option>${allProxies().map(p => opt(p, p, F.proxyFor === p)).join('')}<option value="__new">＋ 新增代購對象</option></select>
+      <div class="add-proxy" id="proxyForNew" hidden><input type="text" id="proxyForName" placeholder="輸入名字" autocomplete="off"><button type="button" class="btn blue" id="proxyForAdd">加入</button></div>
+      <div class="hint">選好後，「怎麼分」會自動設成全額由代購對象支付。</div></div>` : ''}</div>`;
+
+  html += `<div class="field"><label for="fDateSel"><span class="num">5</span>日期<span class="req">必填</span></label>
+    <select id="fDateSel">${DATES.map(d => opt(d.iso, d.label + (d.note ? '　' + d.note : ''), F.date === d.iso)).join('')}</select></div>`;
+
+  html += `<div class="field"><div class="amount-row">
+      <div><label for="fAmount" class="lab" style="display:block;font-weight:500;margin-bottom:6px"><span class="num">6</span>金額<span class="req">必填</span></label>
+        <input type="number" id="fAmount" inputmode="numeric" pattern="[0-9]*" min="0" step="1" placeholder="0" value="${esc(F.amount)}"></div>
+      <div><label for="fCurSel" class="lab" style="display:block;font-weight:500;margin-bottom:6px"><span class="num">7</span>幣別</label>
+        <select id="fCurSel">${CURRENCIES.map(x => opt(x.id, x.label, F.cur === x.id)).join('')}</select></div>
+    </div></div>`;
+
+  html += `<div class="field"><span class="lab"><span class="num">8</span>怎麼分</span>
+    <div class="seg" role="group" aria-label="分帳方式" style="margin-bottom:8px">
+      ${[['equal','均分'],['ratio','比例'],['amount','指定金額']].map(([k, l]) => `<button type="button" data-mode="${k}" aria-pressed="${F.mode === k}">${l}</button>`).join('')}</div>
+    <div class="hint" style="margin:0 0 8px">${{ equal: '勾選要一起分的人，金額自動平分。', ratio: '每人填「份數」，例如 2、1、1 代表 2:1:1。', amount: '直接填每人要分攤的金額，總和需等於金額。' }[F.mode]}</div>
+    ${F.mode === 'equal' ? `<div class="sp-tools"><button type="button" class="link-btn" id="spAll">全選六人</button><button type="button" class="link-btn" id="spNone">全部取消</button></div>` : ''}
+    <div class="split-list" id="splitList">${splitPeople().map((p, i) => splitRow(p, i)).join('')}</div>
+    <div class="split-status" id="splitStatus"></div>
+    <div class="add-proxy"><input type="text" id="newProxy" placeholder="新增代購對象的名字" autocomplete="off"><button type="button" class="btn" id="addProxyBtn">＋ 新增</button></div>
+  </div>`;
+
+  html += `<div class="field"><label for="fNote"><span class="num">9</span>備註</label>
+    <textarea id="fNote" placeholder="想補充的事">${esc(F.note)}</textarea></div>`;
+
+  html += `<div class="field"><span class="lab"><span class="num">10</span>發票明細</span>
+    <div class="cam"><label class="cam-btn" for="fPhoto">${ICONS.camera}<span id="camLabel">拍發票</span></label>
+      <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
+      <div id="photoBox"></div></div>
+    <div class="hint">會開啟手機相機，照片自動壓縮後儲存。</div></div>`;
+
+  $('#formBody').innerHTML = html;
+  renderPhoto();
+  updateSplit();
+}
+
+function splitRow(p, i){
+  const v = F.vals[p];
+  let ctrl;
+  if (F.mode === 'equal') ctrl = `<input type="checkbox" id="sp${i}" data-sp="${esc(p)}" ${v ? 'checked' : ''}>`;
+  else ctrl = `<span></span>`;
+  const input = F.mode === 'equal' ? `<span class="pv" id="pv${i}"></span>`
+    : `<div class="row" style="gap:8px"><span class="pv" id="pv${i}"></span><input type="number" inputmode="${F.mode === 'ratio' ? 'decimal' : 'numeric'}" min="0" step="${F.mode === 'ratio' ? '0.5' : '1'}" data-sp="${esc(p)}" aria-label="${esc(p)} ${F.mode === 'ratio' ? '份數' : '金額'}" value="${v === true || v === false || v == null ? '' : esc(v)}" placeholder="0"></div>`;
+  return `<div class="sp-row">${ctrl}<label class="sp-name" ${F.mode === 'equal' ? `for="sp${i}"` : ''}>${esc(p)}${isMember(p) ? '' : ' <span class="tag-demo" style="border-style:solid">代購</span>'}</label>${input}</div>`;
+}
+
+function updateSplit(){
+  const sh = computeShares({ ...F, amount: F.amount });
+  splitPeople().forEach((p, i) => { const el = document.getElementById('pv' + i); if (el) el.textContent = sh[p] ? fmt(sh[p], F.cur) : ''; });
+  const st = $('#splitStatus'); if (!st) return;
+  const amt = Math.round(Number(F.amount) || 0);
+  if (F.mode === 'amount'){
+    const s = sum(Object.values(sh)), left = amt - s;
+    st.innerHTML = left === 0 ? `<span class="pos">已分配完畢</span>` : left > 0 ? `<span class="neg">還有 ${fmt(left, F.cur)} 未分配</span>` : `<span class="neg">超過金額 ${fmt(-left, F.cur)}</span>`;
+  } else {
+    const n = Object.keys(sh).length;
+    st.innerHTML = n ? `<span class="muted">分給 ${n} 人${F.mode === 'equal' && amt ? `，每人約 ${fmt(amt / n, F.cur)}（零頭由付款人吸收）` : ''}</span>` : '';
+  }
+  validate();
+}
+
+function validate(){
+  const amt = Math.round(Number(F.amount) || 0);
+  let msg = '';
+  if (!F.pay) msg = '請選擇支付方式';
+  else if (F.pay === 'card' && !F.bank) msg = '請選擇哪一張信用卡';
+  else if (!F.payer) msg = '請選擇誰付的';
+  else if (!F.cat) msg = '請選擇類別';
+  else if (!String(F.item || '').trim()) msg = '請填寫項目';
+  else if (F.cat === 'proxy' && !F.proxyFor) msg = '請選擇幫誰代購';
+  else if (!F.date) msg = '請選擇日期';
+  else if (!(amt > 0)) msg = '請輸入金額';
+  else {
+    const sh = computeShares(F), s = sum(Object.values(sh));
+    if (!Object.keys(sh).length) msg = '請選擇要分給誰';
+    else if (s !== amt) msg = '分攤金額總和需等於金額';
+  }
+  $('#invalidMsg').textContent = msg;
+  $('#saveBtn').disabled = !!msg;
+  saveDraft();
+  return !msg;
+}
+
+function applyProxyAuto(){
+  if (!F.autoProxy || !F.proxyFor) return;
+  F.mode = 'amount';
+  F.vals = { [F.proxyFor]: Math.round(Number(F.amount) || 0) };
+}
+
+function renderPhoto(){
+  const box = $('#photoBox'); if (!box) return;
+  if (F.photo && F.photo.data){
+    box.innerHTML = `<div class="thumb"><img src="${F.photo.data}" alt="發票照片縮圖" data-zoom="1"><button type="button" id="rmPhoto" aria-label="刪除照片">×</button></div>`;
+    $('#camLabel').textContent = '重拍';
+  } else if (F.photo && F.photo.id){
+    box.innerHTML = '<span class="muted small">照片載入中…</span>';
+  } else { box.innerHTML = ''; $('#camLabel').textContent = '拍發票'; }
+}
+
+async function compressImage(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    let max = 1280, q = 0.72, data = '';
+    for (let k = 0; k < 6; k++){
+      const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(img.naturalWidth * scale); cv.height = Math.round(img.naturalHeight * scale);
+      const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      data = cv.toDataURL('image/jpeg', q);
+      if (data.length < 300 * 1024) break; // 約 220 KB 以內
+      max = Math.round(max * 0.82); q = Math.max(0.45, q - 0.07);
+    }
+    return data;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function submitForm(){
+  if (!validate()) return;
+  const btn = $('#saveBtn'); btn.disabled = true;
+  const old = F.id ? S.expenses.find(x => x.id === F.id) : null;
+  const e = {
+    id: F.id || uid(), pay: F.pay, bank: F.pay === 'card' ? F.bank : '', payer: F.payer, cat: F.cat,
+    item: String(F.item).trim(), proxyFor: F.cat === 'proxy' ? F.proxyFor : '', date: F.date,
+    amount: Math.round(Number(F.amount)), cur: F.cur, mode: F.mode, vals: {}, note: String(F.note || '').trim(),
+    photoId: '', createdAt: F.createdAt || Date.now(), updatedAt: Date.now()
+  };
+  const sh = computeShares(F);
+  for (const p of Object.keys(sh)) e.vals[p] = F.mode === 'equal' ? true : Number(F.vals[p]);
+  try {
+    if (F.photo && F.photo.data && !F.photo.id){
+      e.photoId = uid();
+      await store.putPhoto(e.photoId, F.photo.data);
+      if (old && old.photoId) store.delPhoto(old.photoId);
+    } else if (F.photo && F.photo.id){
+      e.photoId = F.photo.id;
+    } else if (old && old.photoId){
+      store.delPhoto(old.photoId);
+    }
+    if (F.cat === 'proxy' && F.proxyFor && !isMember(F.proxyFor) && !DEMO_PROXIES.includes(F.proxyFor)) await store.addProxy(F.proxyFor);
+    await store.saveExpense(e);
+    localStorage.setItem(LS.lastPayer, e.payer);
+    localStorage.setItem(LS.lastDate, e.date);
+    if (!F.id) clearDraft();
+    F = null;
+    closeSheet('formSheet');
+    toast(old ? '已更新' : '已記下這筆帳');
+    if (!old){ S.view = 'ledger'; render(); }
+  } catch (err){
+    console.error(err); btn.disabled = false; toast('儲存失敗，請再試一次');
+  }
+}
+
+/* 表單事件 */
+$('#formBody').addEventListener('change', async ev => {
+  const t = ev.target;
+  if (t.id === 'fPay'){ F.pay = t.value; if (F.pay !== 'card') F.bank = ''; buildForm(); return; }
+  if (t.id === 'fBank'){ F.bank = t.value; validate(); return; }
+  if (t.id === 'fPayerSel'){ F.payer = t.value; updateSplit(); return; }
+  if (t.id === 'fItem' && t.tagName === 'SELECT'){ F.item = t.value; validate(); return; }
+  if (t.id === 'fDateSel'){ F.date = t.value; validate(); return; }
+  if (t.id === 'fCurSel'){ F.cur = t.value; updateSplit(); return; }
+  if (t.id === 'fProxyFor'){
+    if (t.value === '__new'){ $('#proxyForNew').hidden = false; $('#proxyForName').focus(); return; }
+    F.proxyFor = t.value; F.autoProxy = !!t.value; applyProxyAuto(); buildForm(); return;
+  }
+  if (t.dataset.sp !== undefined && t.type === 'checkbox'){ F.vals[t.dataset.sp] = t.checked; F.autoProxy = false; updateSplit(); return; }
+  if (t.id === 'fPhoto' && t.files && t.files[0]){
+    toast('照片處理中…');
+    try { const data = await compressImage(t.files[0]); F.photo = { id: null, data }; renderPhoto(); validate(); }
+    catch { toast('無法讀取這張照片'); }
+    t.value = '';
+  }
+});
+$('#formBody').addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.id === 'fItem' && t.tagName === 'INPUT'){ F.item = t.value; validate(); return; }
+  if (t.id === 'fAmount'){
+    F.amount = t.value;
+    if (F.autoProxy && F.proxyFor){ applyProxyAuto(); const inp = document.querySelector(`#splitList input[data-sp="${CSS.escape(F.proxyFor)}"]`); if (inp) inp.value = F.vals[F.proxyFor] || ''; }
+    updateSplit(); return;
+  }
+  if (t.id === 'fNote'){ F.note = t.value; saveDraft(); return; }
+  if (t.dataset.sp !== undefined && t.type === 'number'){ F.vals[t.dataset.sp] = t.value === '' ? '' : Number(t.value); F.autoProxy = false; updateSplit(); }
+});
+$('#formBody').addEventListener('click', async ev => {
+  const t = ev.target.closest('button, li, img'); if (!t) return;
+  if (t.id === 'ddBtn'){ ddOpen = !ddOpen; $('#ddList').hidden = !ddOpen; t.setAttribute('aria-expanded', ddOpen); return; }
+  if (t.dataset.cat){
+    const prev = F.cat; F.cat = t.dataset.cat;
+    if ((prev === 'transport') !== (F.cat === 'transport')) F.item = '';
+    if (F.cat !== 'proxy'){ if (F.autoProxy){ F.autoProxy = false; F.mode = 'equal'; F.vals = {}; MEMBERS.forEach(m => F.vals[m] = true); } F.proxyFor = ''; }
+    buildForm(); return;
+  }
+  if (t.dataset.mode){
+    if (F.mode === t.dataset.mode) return;
+    const prevShares = computeShares(F);
+    F.mode = t.dataset.mode; F.autoProxy = false;
+    const nv = {};
+    if (F.mode === 'equal') Object.keys(prevShares).forEach(p => nv[p] = true);
+    else if (F.mode === 'ratio') Object.keys(prevShares).forEach(p => nv[p] = 1);
+    else Object.assign(nv, prevShares);
+    F.vals = Object.keys(nv).length ? nv : Object.fromEntries(MEMBERS.map(m => [m, F.mode === 'equal' ? true : '']));
+    buildForm(); return;
+  }
+  if (t.id === 'spAll'){ MEMBERS.forEach(m => F.vals[m] = true); F.autoProxy = false; buildForm(); return; }
+  if (t.id === 'spNone'){ Object.keys(F.vals).forEach(k => F.vals[k] = false); F.autoProxy = false; buildForm(); return; }
+  if (t.id === 'addProxyBtn' || t.id === 'proxyForAdd'){
+    const inp = t.id === 'addProxyBtn' ? $('#newProxy') : $('#proxyForName');
+    const name = inp.value.trim();
+    if (!name){ inp.focus(); return; }
+    if (isMember(name)){ toast('這個名字已經是旅伴了'); return; }
+    await store.addProxy(name);
+    if (!S.meta.proxies.includes(name) && S.sync.mode === 'cloud') S.meta.proxies = [...S.meta.proxies, name]; // 先在畫面上顯示
+    if (t.id === 'proxyForAdd'){ F.proxyFor = name; F.autoProxy = true; applyProxyAuto(); }
+    else { F.vals[name] = F.mode === 'equal' ? true : ''; }
+    buildForm(); toast(`已新增代購對象：${name}`); return;
+  }
+  if (t.id === 'rmPhoto'){ F.photo = null; renderPhoto(); validate(); return; }
+  if (t.id === 'discardDraft'){ clearDraft(); F = blankForm(); buildForm(); return; }
+  if (t.tagName === 'IMG' && t.dataset.zoom){ showViewer(t.src); }
+});
+document.addEventListener('click', ev => {
+  if (ddOpen && !ev.target.closest('.dd')){ ddOpen = false; const l = $('#ddList'); if (l) l.hidden = true; const b = $('#ddBtn'); if (b) b.setAttribute('aria-expanded', 'false'); }
+});
+$('#saveBtn').addEventListener('click', submitForm);
+
+/* ============================================================
+   面板開關
+   ============================================================ */
+function openSheet(id){ $('#' + id).hidden = false; document.body.style.overflow = 'hidden'; }
+function closeSheet(id){ $('#' + id).hidden = true; if ($('#formSheet').hidden && $('#detailSheet').hidden) document.body.style.overflow = ''; }
+function showViewer(src){ $('#viewerImg').src = src; $('#viewer').hidden = false; }
+$('#viewer').addEventListener('click', () => $('#viewer').hidden = true);
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.close === 'formSheet' && F && !F.id) saveDraft();
+  closeSheet(b.dataset.close);
+}));
+document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', ev => { if (ev.target === s) closeSheet(s.id); }));
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape'){ $('#viewer').hidden = true; ['formSheet', 'detailSheet'].forEach(closeSheet); } });
+
+/* ============================================================
+   頁面事件
+   ============================================================ */
+$('#fab').addEventListener('click', () => openForm(null));
+document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => { S.view = b.dataset.nav; render(); window.scrollTo({ top: 0 }); }));
+$('#ovPeople').addEventListener('click', ev => { const b = ev.target.closest('[data-person]'); if (b){ S.ovPerson = b.dataset.person; renderOverview(); } });
+$('#ovCur').addEventListener('click', ev => { const b = ev.target.closest('[data-ovcur]'); if (b){ S.ovCur = b.dataset.ovcur; renderOverview(); } });
+$('#stBody').addEventListener('change', ev => { const t = ev.target; if (t.dataset.paid) store.saveMeta({ paid: { [t.dataset.paid]: t.checked } }); });
+['#fDate', '#fCat', '#fPayer'].forEach(s => $(s).addEventListener('change', renderLedger));
+$('#lgBody').addEventListener('click', ev => { const b = ev.target.closest('[data-open]'); if (b) openDetail(b.dataset.open); });
+$('#detailBody').addEventListener('click', async ev => {
+  const t = ev.target.closest('button, img'); if (!t) return;
+  if (t.dataset.edit) openForm(t.dataset.edit);
+  else if (t.dataset.del){ $('#delConfirm').hidden = false; $('#delConfirm').scrollIntoView({ block: 'nearest' }); }
+  else if (t.hasAttribute('data-delcancel')) $('#delConfirm').hidden = true;
+  else if (t.dataset.delyes){
+    const e = S.expenses.find(x => x.id === t.dataset.delyes);
+    if (e && e.photoId) store.delPhoto(e.photoId);
+    await store.deleteExpense(t.dataset.delyes);
+    closeSheet('detailSheet'); toast('已刪除');
+  } else if (t.tagName === 'IMG' && t.dataset.zoom) showViewer(t.src);
+});
+$('#settingsBody').addEventListener('click', async ev => {
+  const t = ev.target.closest('button'); if (!t) return;
+  if (t.id === 'toggleDemo'){ await store.saveMeta({ demoHidden: !S.meta.demoHidden }); S.meta.demoHidden = !!S.meta.demoHidden; render(); toast(S.meta.demoHidden ? '已隱藏示範資料' : '已顯示示範資料'); }
+  else if (t.dataset.rmproxy){ await store.removeProxy(t.dataset.rmproxy); if (S.sync.mode === 'cloud') S.meta.proxies = S.meta.proxies.filter(p => p !== t.dataset.rmproxy); render(); }
+  else if (t.id === 'exportBtn') exportData(false);
+  else if (t.id === 'exportPhotoBtn') exportData(true);
+  else if (t.id === 'importBtn') $('#importFile').click();
+});
+$('#settingsBody').addEventListener('change', ev => {
+  if (ev.target.id === 'rateInput'){ const v = Number(ev.target.value); if (v > 0){ store.saveMeta({ rate: v }); toast('匯率已更新'); } }
+});
+
+/* ============================================================
+   匯出／匯入備份
+   ============================================================ */
+async function exportData(withPhotos){
+  const data = { app: 'tokyo-trip-ledger', version: 1, exportedAt: new Date().toISOString(), expenses: S.expenses, meta: S.meta, photos: {} };
+  if (withPhotos){
+    toast('正在整理照片…');
+    for (const e of S.expenses) if (e.photoId){ try { const p = await store.getPhoto(e.photoId); if (p) data.photos[e.photoId] = p; } catch {} }
+  }
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = `旅行記帳備份_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('備份檔已下載');
+}
+$('#importFile').addEventListener('change', async ev => {
+  const file = ev.target.files[0]; ev.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data.expenses)) throw new Error('格式不符');
+    let added = 0, updated = 0;
+    for (const [id, p] of Object.entries(data.photos || {})) if (typeof p === 'string' && p.startsWith('data:image/')) await store.putPhoto(id, p);
+    for (const e of data.expenses){
+      if (!e || !e.id || e.demo) continue;
+      const cur = S.expenses.find(x => x.id === e.id);
+      if (!cur){ await store.saveExpense(e); added++; }
+      else if ((e.updatedAt || 0) > (cur.updatedAt || 0)){ await store.saveExpense(e); updated++; }
+    }
+    for (const p of (data.meta && data.meta.proxies) || []) if (typeof p === 'string' && !isMember(p)) await store.addProxy(p);
+    toast(`匯入完成：新增 ${added} 筆、更新 ${updated} 筆`);
+  } catch (err){ console.error(err); toast('無法匯入：檔案格式不正確'); }
+});
+
+/* ============================================================
+   啟動
+   ============================================================ */
+window.addEventListener('online', renderSync);
+window.addEventListener('offline', renderSync);
+(async function start(){
+  $('#tripTitle').textContent = TRIP.title;
+  $('#tripDates').textContent = `${DATES[0].label.replace(/（.）/, '')} – ${DATES[DATES.length-1].label.replace(/^\d+\//, '').replace(/（.）/, '')}`;
+  if (!FIREBASE_CONFIG) await store.init();
+  render();
+  if (FIREBASE_CONFIG){
+    try { await initFirebase(); }
+    catch (err){
+      console.error(err);
+      S.sync = { mode: 'local', state: 'ok' };
+      await store.init();
+      render();
+      toast('無法連上雲端，暫時改用單機模式');
+    }
+  }
+})();
+</script>
+</body>
+</html>
