@@ -444,7 +444,7 @@ const CURRENCIES = [
   { id: 'JPY', label: '日幣', symbol: '¥' },
   { id: 'TWD', label: '台幣', symbol: 'NT$' }
 ];
-const DEFAULT_RATE = 0.21; // 【示範值】1 日圓換多少台幣，可在「設定與備份」修改
+const DEFAULT_RATE = 0.21; // 【備用值】抓不到臺灣銀行匯率時使用，可在「設定與備份」改成自訂匯率
 
 /* ============================================================
    【雲端同步設定】Firebase
@@ -544,7 +544,8 @@ function toast(msg){
 /* ============================================================
    狀態
    ============================================================ */
-const DEFAULT_META = { proxies: [], demoHidden: false, rate: DEFAULT_RATE, paid: {} };
+const DEFAULT_META = { proxies: [], demoHidden: false, rate: DEFAULT_RATE, rateMode: 'cash', paid: {} };
+const RATE_MODES = { cash: '臺灣銀行牌告・現金賣出', spot: '臺灣銀行牌告・即期賣出', manual: '自訂匯率' };
 const S = {
   expenses: [],
   meta: { ...DEFAULT_META },
@@ -553,9 +554,41 @@ const S = {
   ovCur: 'JPY',
   f: { date: '', cat: '', payer: '' },
   sync: { mode: 'local', state: 'ok' },
+  botRate: null,
   ready: false
 };
 
+/* 目前使用的日圓匯率：預設抓臺灣銀行牌告（由 GitHub 每小時更新 rate.json），抓不到時用自訂匯率 */
+function effectiveRate(){
+  const mode = S.meta.rateMode || 'cash';
+  if (mode !== 'manual' && S.botRate){
+    const v = Number(S.botRate[mode === 'spot' ? 'spotSell' : 'cashSell']);
+    if (v > 0) return { rate: v, label: RATE_MODES[mode], updated: S.botRate.updated, bot: true };
+  }
+  return { rate: Number(S.meta.rate) || DEFAULT_RATE, label: mode === 'manual' ? '自訂匯率' : '自訂匯率（暫時抓不到臺灣銀行匯率）', bot: false };
+}
+/* 單筆日幣換算台幣用的匯率：優先用記帳當下記錄的臺銀牌告匯率 */
+function rateFor(e){
+  const mode = S.meta.rateMode || 'cash';
+  if (mode !== 'manual' && e.fx){
+    const v = Number(mode === 'spot' ? e.fx.spotSell : e.fx.cashSell);
+    if (v > 0) return v;
+  }
+  return effectiveRate().rate;
+}
+function fxSnapshot(){
+  if (!S.botRate) return null;
+  const { cashSell, spotSell, updated } = S.botRate;
+  return { cashSell: Number(cashSell), spotSell: Number(spotSell), updated: updated || '' };
+}
+async function loadBotRate(){
+  try {
+    const r = await fetch('rate.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (Number(d.cashSell) > 0){ S.botRate = d; render(); }
+  } catch {}
+}
 function allExpenses(){
   return S.meta.demoHidden ? S.expenses : [...S.expenses, ...DEMO_EXPENSES];
 }
@@ -747,10 +780,10 @@ function renderOverview(){
   $('#ovCur').innerHTML = curs.map(c =>
     `<button type="button" data-ovcur="${c.id}" aria-pressed="${S.ovCur === c.id}">${c.label}</button>`).join('');
 
-  const rate = Number(S.meta.rate) || DEFAULT_RATE;
+  const R = effectiveRate(), rate = R.rate;
   const mix = S.ovCur === 'MIX';
   const outCur = mix ? 'TWD' : S.ovCur;
-  const conv = (n, cur) => mix ? (cur === 'JPY' ? n * rate : n) : n;
+  const conv = (n, cur, e) => mix ? (cur === 'JPY' ? n * (e ? rateFor(e) : rate) : n) : n;
   const exps = allExpenses().filter(e => mix || e.cur === S.ovCur);
   const person = S.ovPerson;
 
@@ -758,10 +791,10 @@ function renderOverview(){
   let total = 0, paid = 0;
   for (const e of exps){
     let v;
-    if (person === 'all') v = conv(e.amount, e.cur);
+    if (person === 'all') v = conv(e.amount, e.cur, e);
     else {
-      v = conv(computeShares(e)[person] || 0, e.cur);
-      if (e.payer === person) paid += conv(e.amount, e.cur);
+      v = conv(computeShares(e)[person] || 0, e.cur, e);
+      if (e.payer === person) paid += conv(e.amount, e.cur, e);
     }
     if (!v) continue;
     byCat[e.cat] = (byCat[e.cat] || 0) + v;
@@ -770,7 +803,9 @@ function renderOverview(){
   }
 
   let html = '';
-  if (mix) html += `<div class="banner info">日幣以 1 日圓 = ${rate} 台幣換算（可在「記帳帳目 › 設定與備份」修改）。</div>`;
+  if (mix) html += `<div class="banner info">${(S.meta.rateMode || 'cash') === 'manual'
+    ? `日幣一律以自訂匯率 1 日圓 = ${rate} 台幣換算。`
+    : `每筆日幣依<b>記帳當下</b>的${esc(RATE_MODES[S.meta.rateMode || 'cash'])}匯率換算；沒有記錄到匯率的帳，用目前匯率 ${rate} 換算。`}可在「記帳帳目 › 設定與備份」切換。</div>`;
   html += `<div class="card"><div class="muted small">${person === 'all' ? '全部人的總花費' : esc(person) + ' 應分攤（真正花了多少）'}</div>
     <div class="big-num">${fmt(total, outCur)}</div>`;
   if (person !== 'all'){
@@ -913,9 +948,12 @@ function renderSettings(){
     </div>
     <div class="card">
       <h3>匯率（換算台幣合計用）</h3>
-      <div class="row"><span class="small">1 日圓 =</span>
-        <input type="number" id="rateInput" inputmode="decimal" step="0.001" min="0" value="${esc(S.meta.rate)}" style="max-width:130px">
-        <span class="small">台幣</span></div>
+      <label for="rateMode" class="small">匯率來源</label>
+      <select id="rateMode">${Object.entries(RATE_MODES).map(([k, l]) => `<option value="${k}" ${(S.meta.rateMode || 'cash') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      ${(S.meta.rateMode || 'cash') === 'manual' ? `<div class="row" style="margin-top:10px"><span class="small">1 日圓 =</span>
+        <input type="number" id="rateInput" inputmode="decimal" step="0.0001" min="0" value="${esc(S.meta.rate)}" style="max-width:130px">
+        <span class="small">台幣</span></div>` : ''}
+      <p class="small muted" style="margin:8px 0 0">${(() => { const R = effectiveRate(); return `目前使用 ${esc(R.label)}：1 日圓 = ${R.rate} 台幣${R.updated ? `，${esc(R.updated)} 更新` : ''}`; })()}${S.botRate ? `<br>臺灣銀行牌告：現金賣出 ${S.botRate.cashSell}、即期賣出 ${S.botRate.spotSell}（營業日每小時自動更新）` : ''}</p>
     </div>
     <div class="card">
       <h3>代購對象</h3>
@@ -955,6 +993,9 @@ function openDetail(id){
       <dt>誰付的</dt><dd>${esc(e.payer)}</dd>
       <dt>支付方式</dt><dd>${esc(payLabel(e))}</dd>
       <dt>幣別</dt><dd>${curOf(e.cur).label}</dd>
+      ${e.cur === 'JPY' ? `<dt>換算台幣</dt><dd>約 ${fmt(e.amount * rateFor(e), 'TWD')}<div class="small muted">${e.fx
+        ? `記帳當下臺銀牌告：現金賣出 ${e.fx.cashSell}、即期賣出 ${e.fx.spotSell}${e.fx.updated ? `（${esc(e.fx.updated)} 牌告）` : ''}`
+        : `未記錄到當下匯率，以目前匯率 ${rateFor(e)} 換算`}</div></dd>` : ''}
       ${routeLabel(e) ? `<dt>路線</dt><dd>${esc(routeLabel(e))}</dd>` : ''}
       ${e.proxyFor ? `<dt>幫誰代購</dt><dd>${esc(e.proxyFor)}</dd>` : ''}
       <dt>怎麼分</dt><dd>${{ equal: '均分', ratio: '比例', amount: '指定金額' }[e.mode]}</dd>
@@ -1196,6 +1237,8 @@ async function submitForm(){
     amount: Math.round(Number(F.amount)), cur: F.cur, mode: F.mode, vals: {}, note: String(F.note || '').trim(),
     photoId: '', createdAt: F.createdAt || Date.now(), updatedAt: Date.now()
   };
+  // 記錄這筆帳當下的臺銀牌告匯率；編輯時保留原本的匯率
+  if (e.cur === 'JPY'){ const fx = (old && old.fx) || fxSnapshot(); if (fx) e.fx = fx; }
   const sh = computeShares(F);
   for (const p of Object.keys(sh)) e.vals[p] = F.mode === 'equal' ? true : Number(F.vals[p]);
   try {
@@ -1348,6 +1391,7 @@ $('#settingsBody').addEventListener('click', async ev => {
   else if (t.id === 'importBtn') $('#importFile').click();
 });
 $('#settingsBody').addEventListener('change', ev => {
+  if (ev.target.id === 'rateMode'){ store.saveMeta({ rateMode: ev.target.value }); if (S.sync.mode === 'cloud'){ S.meta.rateMode = ev.target.value; render(); } return; }
   if (ev.target.id === 'rateInput'){ const v = Number(ev.target.value); if (v > 0){ store.saveMeta({ rate: v }); toast('匯率已更新'); } }
 });
 
@@ -1398,6 +1442,7 @@ window.addEventListener('offline', renderSync);
   $('#tripDates').textContent = `${DATES[0].label.replace(/（.）/, '')} – ${DATES[DATES.length-1].label.replace(/^\d+\//, '').replace(/（.）/, '')}`;
   if (!FIREBASE_CONFIG) await store.init();
   render();
+  loadBotRate(); setInterval(loadBotRate, 30 * 60 * 1000);
   if (FIREBASE_CONFIG){
     try { await initFirebase(); }
     catch (err){
