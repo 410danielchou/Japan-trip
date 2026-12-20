@@ -1458,7 +1458,7 @@ $('#importFile').addEventListener('change', async ev => {
    ============================================================ */
 window.addEventListener('online', renderSync);
 window.addEventListener('offline', renderSync);
-/* 從旅行網站「記這筆」帶入：?add=1&date=YYYY-MM-DD&time=HH:MM&item=品項 */
+/* 從旅行網站「記這筆」帶入：?add=1&date=YYYY-MM-DD&time=HH:MM&cat=類別&item=品項（交通時為交通方式）&from=&to=&note= */
 function applyLinkPrefill(){
   const q = new URLSearchParams(location.search);
   if (q.get('add') !== '1') return;
@@ -1467,7 +1467,16 @@ function applyLinkPrefill(){
   const d = q.get('date'), t = q.get('time'), it = (q.get('item') || '').trim();
   if (d && DATES.some(x => x.iso === d)) F.date = d;
   if (/^\d{2}:\d{2}$/.test(t || '')) F.time = t;
-  if (it){ if (F.cat === 'transport') F.cat = ''; F.item = it.slice(0, 60); }
+  const cat = q.get('cat') || '';
+  if (CATEGORIES.some(c => c.id === cat) && cat !== 'proxy') F.cat = cat;
+  else if (F.cat === 'transport') F.cat = '';
+  if (F.cat === 'transport'){
+    F.item = TRANSPORT_ITEMS.includes(it) ? it : (it ? '其他' : '');
+    F.from = (q.get('from') || '').trim().slice(0, 40);
+    F.to = (q.get('to') || '').trim().slice(0, 40);
+  } else if (it) F.item = it.slice(0, 60);
+  const note = (q.get('note') || '').trim();
+  if (note) F.note = note.slice(0, 120);
   buildForm(false);
 }
 

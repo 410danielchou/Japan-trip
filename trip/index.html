@@ -64,6 +64,8 @@ a{color:var(--primary)}
 .nav button small{font-size:13px;font-weight:600;opacity:.85}
 .nav .nav-exp{grid-column:1/-1;min-height:60px;border-radius:16px;background:#fff;border:2px solid #C9DAEA;color:#2B6CB0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none}.nav .nav-exp svg{width:26px;height:26px}
 .subnav{display:flex;gap:6px;margin:0 16px 12px;padding:4px;background:#E6ECF2;border-radius:14px}.subnav button{flex:1;min-height:44px;border-radius:11px;font-weight:700;font-size:15.5px;color:var(--muted)}.subnav button[aria-selected="true"]{background:#fff;color:var(--nav-active);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.leg-rec{margin-top:4px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #F0D9A0;background:#FFF8E6;color:#8A5A00;font-weight:700;font-size:13.5px}
+.hotel-rec{display:flex;width:100%;justify-content:center;align-items:center;margin-top:8px;min-height:44px;border-radius:12px;border:1px solid #F0D9A0;background:#FFF8E6;color:#8A5A00;font-weight:700}
 .actions .rec-btn{color:#8A5A00;border-color:#F0D9A0;background:#FFF8E6}
 .nav button[aria-selected="true"]{background:var(--nav-active);border-color:var(--nav-active);color:#fff}
 
@@ -238,7 +240,7 @@ a{color:var(--primary)}
    - 每天可有兩個版本 plans.main（晴天／正常）與 plans.alt（雨天／備案），alt 可省略。
    ================================================================== */
 /* 加密的訂位資訊（GitHub 版才有；本機版為 null） */
-const SECRET_BOX = {"salt": "8LdayKdmD2osSpJsC40epw==", "iv": "W2Yz7fHq6pLta8Uz", "iter": 600000, "ct": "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"};
+const SECRET_BOX = {"salt": "P4atBlYuwbVMkOOVXnI54w==", "iv": "bKW3F9wfsgmkDp5N", "iter": 600000, "ct": "wD1I1y32sOGREbnEBhXYx0fA+0+nwj190pF4b2XGK7fWZZXOod7A0ES8cXpA84i8QAZmF2+HPWkwGbc4bLEAQm5L9ToqL2bkZ/IxT+CDbMg0bGufmDHW3jUsfzX+JKsaakYsG7eWestcmIR6UeU+XasMbIEfrXmwnixQH2tiGg7fISMH0SN6FZBBtMW4pXMyYmVCcHmRjvUgy6EkwPrH/FNAyzHdS7j16U39yvVrTYzMG/5aimNgZFrsB4/HMTJRZQ3AofW0Z/r6X/h9nj19h9vaRM2wzgiULHKzPhBoeH22cF0mRwDBE1NdWZPFjenHr/gzMXp1kUJ8BBdpVC65UeEagzWHc1k8MGpcnik5ZawpuynZqUvswTrBbLLh0HLlKWGKk5HqyE9eptnevOl/eEGZ+uQn6En9n9mZPM8SmJ5Xgy9/Fpq9ezWkagJDffKgB5nYx1K9DC4/lnrRqbbfVTW5PHbTkbVuP5K78bIZPl+VH5zhbrCanYIM9NA9S/PID0POGbK6UFCXwzpH6zC8IA8EyV7inHQUk3DI3VSTLvZzKCEv4exomF22+kuAKXYPYL4d5W0jZXeY3kwDGHmHUbz9OXpHmq7ayWoJI2+c+RZRPy1p61lcaN3VOw2ESFYGUX6ge7APuKxPTATV5Z9JgWC3iMnHI3pQbXVLuVG4agWOeC1HWJcyOPBmM/IJGLxSHwyxtXQKLF9brci+5TqH3t8G2kPCpkm7l90v2mKYEA5vQZ6S/D6Lvwlsfj6rBfSvR/n7ZgIUp2rCeUuXB8hmQ1SCNoJ2Uh1tj6dUYJPgp3TcJPQL7TxA7u8y4rlbl9URoNBMrOWFYbIJ8jrXQQ+5RJq85SSagvwKXE5P9QDP6Wx1esyOPK0n/2fyvopzoGuFj+Lzt7tIwDyDD2hYr+TeUQZ8BGxnb6AJ1tGt8JGJK7ca7d7ERuUWGlmOT4LmGtpi7b4m0tTjGOEY9UPBRTWZro2utRbELE5QSqNF4citYqPNbbZDek9OyD0UfTrriDOWUDwd+YXtJuViwNLy0JlN8gn+xQHPU23W9GCsSwiBN4FxBUAlBrm+OdqxgrdqHvXaM2UYyZnC4kffWVTE+LVwSQubjwdS9JMtQvSUPWYNIyf9SUdasae188WBp4RK8QOALcQD46egYlX91OyXHX32LxoOMQp28bsH7yZVzjK3ng3REPtxj1NbznaEmiK1BwptUNmSxA02HnxHZi3Op4IyJIyhdJMaO4+q0M3qzg4BVotLD4AeWo2MLYsida9qL9nvHIM5CQd6z1oPQlE4O8ng3lLKagjMjMm4BCRLQ8Q7u3dGJoAY9+ueMCjpONY7zK+NEhn57YEDo2zKsXyBnP8pCnusQh9Z9FDY6do/ugxwxeTo2YbMSDTikT2AsMxJGEBSmEboTMxAGbGGLQofHUSctasvWwtnEWC3OGjCNbK78nwMHBXPrXvnbsMTq5M9QWMI4vgSmLLOTmyB/0GmyYFuywGtHV76WUskI41bPSdWNcZN2p6V70NK723qqzzygr1KGkDihH/KwqR60y4md5c6QZgexHnEedSioMl1csi1K/K7CKZlutBdT+bLztUDuBtahYh1VFP7BSrBkZ+x79mj3S0BPwOvwVhfreDoWiUGIa9wvYkJDuUXuaxfCAzVZk0pPR6wNU/jvKy6mShoaSVol673f4Sy4p794DUh7SCrANeU+cBXqiAb29/bPdQ3FjFhjcGR4ex7bkXKwE8UK1jfCj7V9fi8WH5cnZbUNWdgKmpXpv8o1COMdgyjBxenFbtlkMOsnJd0G03EoNR26qOpzxQgLKUAGLPlyyNsE730EarkuAREVSr5HXFGprakoA3AhVqtL5oxb7udul7jHMwe7Xzx22NaF969xFCpm26OCTTz0CagnIQud7K6huIKDkcHrAWhkhC2hgks5sU8QJPBJyR1P8wBFZry3bjBGBRV3TvCg66yxRiQ0ZQD3mSVLgBiPlryeaRBD3HZFVbKIM5cuK8ng+BCYtaROa9QW17P6vKUjyM7XLOIpP9JqLMpdQnpzhPxqZsMmzy/7Fd/4/iuAqqgefOFp1Pyab4ccJ31iwgx22tTONRMkVkMIaUaAg8EIwwQjKWuIneEJd8oWzrS1JiEYR6/B42soIoSDoZrwQ0IgeOEf7FFn3/gq86zAicEXaW+KYMMtRmvzyz36IQz6DlxMv2IIeZnvbwLeGyyAC6IUbCE+KqcdnpwMZyyZmqxFDmESQBe242Dki9Sh7GYSo6fTtyoAwiBmoxoxpzHOFUsAW3UpPAtYK0rjt2HLYpZjA8Sq8uCPFNwWGE8yMqyjESQ4veZTs7j2zaj2KfJZXjhGINVvo1VuObZM93+LnyfvIqw+4nBddQIxXQGw2SMn4rj4xdsfpAAGi1a6IjCT5Fkdp7VhxUQDhf/R3mtImjlJekycFXTmf1oO1j6a/ICqdfEHV9OK5HN2KCVRFCqkvch8qZnSKAJ/RblGSpJx9eUOPlRQ5xUigQgyIsC0I+1MHqeA9o3rrQvrFu10AB5B1i/fSC0KdiqCab+/j53JMy7OkqH/mOeI+X6CqYGmYBKT01/Bwwbm1Io9d+rak6TjFeiGesaCqjZmYQzqDX2urXgHx7jPL09KDgB/Q4DJXzfKpjNpK1zmhs5CDOMLEJ/DJU4vj5mig36OgjoqTXyqY1DF/IAaByhTYS90Y1OEmrcNECUIOMxdSITGKJcnr+ICNl8FLa78M+6/KPMNvEYmj0mrHof4ZVVXGMU/PrnQVDqRIimi79zU+CmIRq1t5nErCssKf41/CFSFKPq4NR7Z0DHPcn7H9/ho+7oJ+D2voL4VMxw7Jg7KTGTa6Uj97lQr8dXDasO7IaABqiKfVeane2pFXZapEdJw91DH5SZMOtvmKFaxY078Qo/EW7hz4TX6OPMvja8hmzGU0QKBFRvTWox6yNtnyUX0BXqrq84xoSbD+Ooilv6GyCGxXCs4gcun6q6WGORfB4AtOhUcw/bufCwxj0OSuXiofqUaouMVji7KO7zjrtUStMI0cTGHjjO+eDMtzE5jTukhYxTVq0/Qx7Ig6uUNbqzfxpq4elX/CjYi8s/uV4rxqHlDHtX8IrrplsMsXNLvTRo2Dl71mZ7LbRN/71hRhoPkKgTBkF6l7EoGaCb+JvZp+sgE1NcY1lne/wE5SOuDudcK9ejI9dWuAvisYrmkKlwDYdqlruw1VesmOMO06DrEfoTlL3Qmi3QqSbxTGW5D6BHo5pd1ygbe6VnARUfCkHbtRrPGktdiO9YeGl6HVrTGQy1Q8Bf6zSFRd09QSw77PmNfsci514j+AKs8pnFqYw4qM++OPQ6qgl+16ttLXG8Ca2Pz2NIe7N+myshXe8j1K1Psdjpvy6OymxiTCvzt/zL3xsH6VQXQ5TNZFof+GXvQ0l2nY9fNixpL722AU4DKbI1vVIID7OAJZRd8NhYWhtKLhYUdGRKSQEfgLviPcZUZq0RLimbNbrJJpjug6s3BTM07QBlVo9u0p++u69Qb2X4OUEg45AMH7Pu7/G1PdBEHFp1tBMofheRSpp5cXbYOzGQvk/0wmHDnWnIZCVovd0xZmY5qeUvIUuUPJ6pMeHW+HEs336QHzUyGpZrGqPQ9DgyKzTix/QM/zhrFB5BR+rV9TL0A/RAMMz5NpVW5cEUtpB9wqmerwACzkYUrFORh1F4fW4OaAFVA4h6RKxosWjrhr+V04YIbbtjrmqcYbCi4CkhKcTpg77vtz8pnNECg01vBK/zCqJGTV6wBWJqqT8QTY2qHy3FoNxRztAEzq4SNMHP2WSwwEmmgDz71sKuoqZUOVc91k/vOA5mv89CRjSnDCr2ENU0gzJAReyjWyBAeTwlAK66Lt2Y8nK2y+z6woveU/KHm8TPknKzPah76jKqfBoMrbvATXVyihebJlCChzQr+eOQ22yZWghNjDzyjcSWRbemAjlxdlC3vy8I8NBRNhVOYb5sE8RHzqJ3lTtqSZS0QjWxQX8/Skk9NKk2zZz24KrrYcPb8LucunypjCRdzpsfmEenENv6gYNMIUHAgDvnlQu+aFdxGb7R33qu0NeTGsLVvn4iTpT+UxNdiuUH+DpEOmRjjDD/NJSPViAW19bBCiDboLuYIqFrWpV3t6mVALWKFUiYPQ28RbDfzeJNQeqZMbcTHWsUKjjzb4a+/JrSMCrqiQd3qncZmID4eW+fRmhrEuYuJAMyTbShwn4Daw/kLK65QoFctHvIICDdIC8RwE+II4OZ2UVgsVOhGZLCsBpw5F8YYAgx4ykWAn4b7l0zTZ9pOlaxGZG6Sphu4qSTfthaabQ8L+MTkwaL8AbSkmNcSKMFAL9rNZgTe3MDLWrA7RUJj6XoW7dAFuGqPuiInTWpRjE9aYRV91Xy3Jg8bUP7jRZD3xSTMF9Ahf9p9ATdk3p8agpLX0x8pMdfL1TmN8j/OipQ65lH7YC15k/7PpdUf9vdShZYXQVvU3Nve0rUFnE6SAkrT9fP0sTl"};
 
 const TRIP_DATA = {
   title: "東京・藏王・富士山 九天八夜",
@@ -261,25 +263,25 @@ const TRIP_DATA = {
   ],
 
   hotels: {
-    takamiya: { name:"藏王溫泉 深山荘 高見屋", nameJa:"深山荘 高見屋",
+    takamiya: { short:"深山荘 高見屋", name:"藏王溫泉 深山荘 高見屋", nameJa:"深山荘 高見屋",
       dates:"1/16（六）– 1/20（三）", nights:4, theme:"zao",
       address:"山形県山形市蔵王温泉54", station:"藏王溫泉巴士總站", walk:"徒步約 5 分（飯店也有接駁）",
       checkin:"15:00", checkout:"10:00", booking:["⟦s6⟧"], tel:"023-610-9602",
       map:"深山荘 高見屋 山形県山形市蔵王温泉54",
       from:"2027-01-16", to:"2027-01-20" },
-    gracery1: { name:"新宿格拉斯麗飯店 Hotel Gracery Shinjuku", nameJa:"ホテルグレイスリー新宿",
+    gracery1: { short:"Hotel Gracery 新宿", name:"新宿格拉斯麗飯店 Hotel Gracery Shinjuku", nameJa:"ホテルグレイスリー新宿",
       dates:"1/20（三）– 1/21（四）", nights:1, theme:"tokyo",
       address:"東京都新宿区歌舞伎町1-19-1", station:"西武新宿站／JR 新宿站東口", walk:"西武新宿站徒步約 3 分、JR 新宿站徒步約 5 分",
       checkin:"14:00", checkout:"11:00", booking:["Agoda ⟦s7⟧（3 間房）"],
       note:"1/21 退房時把大件行李寄放飯店，只帶過夜包去河口湖。",
       map:"Hotel Gracery Shinjuku", from:"2027-01-20", to:"2027-01-21" },
-    villa: { name:"河口湖アーバンリゾートヴィラ（河口湖城市渡假別墅）", nameJa:"Kawaguchiko Urban Resort Villa",
+    villa: { short:"河口湖アーバンリゾートヴィラ", name:"河口湖アーバンリゾートヴィラ（河口湖城市渡假別墅）", nameJa:"Kawaguchiko Urban Resort Villa",
       dates:"1/21（四）– 1/22（五）", nights:1, theme:"fuji",
       address:"山梨県南都留郡富士河口湖町大石2585-122", station:"富士急 河口湖站", walk:"開車約 15 分；或搭河口湖周遊巴士（紅線）至「自然生活館」下車步行 3 分（靠近大石公園）",
       checkin:"15:00", checkout:"10:00", booking:["⟦s10⟧"], tel:"042-360-2236",
       note:"免費停車，每棟房前可停 1 台；多台車需事先聯絡。",
       map:"河口湖アーバンリゾートヴィラ 山梨県南都留郡富士河口湖町大石2585-122", from:"2027-01-21", to:"2027-01-22" },
-    gracery2: { name:"新宿格拉斯麗飯店 Hotel Gracery Shinjuku", nameJa:"ホテルグレイスリー新宿",
+    gracery2: { short:"Hotel Gracery 新宿", name:"新宿格拉斯麗飯店 Hotel Gracery Shinjuku", nameJa:"ホテルグレイスリー新宿",
       dates:"1/22（五）– 1/24（日）", nights:2, theme:"tokyo",
       address:"東京都新宿区歌舞伎町1-19-1", station:"西武新宿站／JR 新宿站東口", walk:"西武新宿站徒步約 3 分、JR 新宿站徒步約 5 分",
       checkin:"14:00", checkout:"11:00", booking:["Agoda ⟦s8⟧（2 間房）","Agoda ⟦s9⟧（1 間房）"],
@@ -325,7 +327,7 @@ const TRIP_DATA = {
           { mode:"train", line:"東京Metro 有樂町線", dir:"往和光市", from:"豐洲", to:"有樂町", time:"10:45", mins:9, fare:"¥178" },
           { mode:"walk", text:"有樂町站步行至東京車站", mins:8, dist:"約 600 公尺" }
         ]}},
-      { time:"13:00", type:"neutral", name:"搭乘山形新幹線 つばさ 139 号", desc:"12:30 前到東京車站，先在指定席售票機取票，再買便當上車。往山形・新庄，約 2 小時 50 分。",
+      { time:"13:00", type:"neutral", name:"搭乘山形新幹線 つばさ 139 号", rec:{ cat:"transport", item:"新幹線", from:"東京", to:"山形", note:"山形新幹線 つばさ 139 号" }, desc:"12:30 前到東京車站，先在指定席售票機取票，再買便當上車。往山形・新庄，約 2 小時 50 分。",
         info:{ "車次":"山形新幹線 つばさ 139 号 13:00 東京 → 15:50 山形（えきねっと已訂）", "預約號碼":"⟦s1⟧", "取票代碼":"⟦s0⟧", "取票方式":"到車站「指定席售票機」，把えきねっと「一次取票專用二維條碼」頁面的 QR code 對準讀取區取票（全員車票一次取出）。也可點「個別取票專用二維條碼」讓每人各自取票" },
         qr:{ src:"⟦qr⟧", cap:"つばさ 139 号 一次取票 QR code（⟦s1⟧）・點一下放大，對準售票機讀取區" },
         map:"東京駅 新幹線のりば" },
@@ -1153,8 +1155,9 @@ function renderDaily(animate){
   }
   h+='<div class="timeline'+(animate&&!reduceMotion?' anim':'')+'" id="timeline">';
   let n=0;
+  const covered=new Set(day.plans[v].filter(x=>x.rec&&x.rec.note).map(x=>x.rec.note)); // 已有獨立卡片的車次，不重複顯示「記這段交通」
   day.plans[v].forEach((it,idx)=>{
-    if(it.move && idx>0) h+=renderMove(it.move, n++);
+    if(it.move && idx>0) h+=renderMove(it.move, n++, day.date, covered);
     h+=renderCard(it, day, v, n++);
   });
   h+='</div>'+backBtn();
@@ -1204,11 +1207,43 @@ function legHtml(l){
     '<div>'+esc(l.from||"")+' → '+esc(l.to||"")+(l.dir?'<span class="meta">（'+esc(l.dir)+'）</span>':'')+'</div>'+
     '<div class="meta">'+esc(meta.join("・"))+'</div>'+(l.note?'<div class="meta">'+esc(l.note)+'</div>':'');
 }
-function renderMove(mv, n){
+/* ---- 記這筆：依卡片內容決定要帶入記帳的類別與項目 ---- */
+const REC_CAT = { food:"food", spot:"ticket", shop:"shopping" };
+const hm = t => { const m=String(t||"").match(/\d{1,2}:\d{2}/); return m ? m[0].padStart(5,"0") : ""; };
+function legKind(l){
+  const line=l.line||"";
+  if(/新幹線/.test(line)) return "新幹線";
+  if(l.mode==="bus") return "巴士";
+  if(l.mode==="train"){
+    if(/^(東京Metro|都營|地下鐵)/.test(line)) return "地下鐵";
+    if(/^(JR|富士回遊|N'EX|成田特快)/.test(line)) return "JR";
+    return "私鐵";
+  }
+  return "其他";
+}
+function hotelRecQ(h){
+  return { cat:"lodging", date:h.from, item:(h.short||h.name)+" "+dayInfo(h.from).md+"–"+dayInfo(h.to).md+"（"+h.nights+" 晚）" };
+}
+function recQ(it, day){
+  if(it.rec) return Object.assign({ date:day.date, time:hm(it.time) }, it.rec);
+  if(/Check-in|入住/.test(it.name)){
+    const h=Object.values(D.hotels).find(x=>x.from===day.date);
+    if(h) return Object.assign(hotelRecQ(h), { time:hm(it.time) });
+  }
+  if(/租車|還車/.test(it.name)) return { cat:"transport", date:day.date, time:hm(it.time), item:"其他", note:it.name };
+  return { cat:REC_CAT[it.type]||"", date:day.date, time:hm(it.time), item:it.name };
+}
+function legRecQ(l, date){
+  return { cat:"transport", date, time:hm(l.time), item:legKind(l), from:l.from||"", to:l.to||"", note:l.line||"" };
+}
+const recAttr = q => esc(new URLSearchParams(Object.assign({ add:"1" }, q)).toString());
+const legPaid = l => l.mode!=="walk" && l.mode!=="shuttle" && !(l.mode==="car" && !l.line);
+
+function renderMove(mv, n, date, skip){
   let h='<div class="move" style="animation-delay:'+(n*60)+'ms">';
   mv.legs.forEach((l,i)=>{
     if(l.mode==="walk" && i>0){ h+='<div class="walk">'+ICON.walk.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')+' '+esc(l.text)+' '+l.mins+' 分'+(l.dist?'・'+esc(l.dist):'')+'</div>'; return; }
-    h+='<div style="margin-top:'+(i?6:0)+'px">'+legHtml(l)+'</div>';
+    h+='<div class="leg" style="margin-top:'+(i?6:0)+'px">'+legHtml(l)+(date&&legPaid(l)&&!(skip&&skip.has(l.line))?'<button class="leg-rec" data-recq="'+recAttr(legRecQ(l,date))+'">¥ 記這段交通</button>':'')+'</div>';
   });
   return h+'</div>';
 }
@@ -1237,7 +1272,7 @@ function renderCard(it, day, v, n){
   if(dl) h+='<dl>'+dl+'</dl>';
   if(it.qr && /^data:image\//.test(it.qr.src)) h+='<figure class="qr"><img src="'+it.qr.src+'" alt="取票 QR code" onclick="qrZoom(this.src)"><figcaption>'+esc(it.qr.cap||'')+'</figcaption></figure>';
   h+='<div class="actions">'+(it.links||[]).map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.text)+' ↗</a>').join('')+(it.map?'<a href="'+mapUrl(it.map)+'" target="_blank" rel="noopener">'+ICON.pin+'地圖</a>':'')+
-    '<button class="rec-btn" data-rec="'+esc(dayInfo(day.date).md+" "+it.name)+'" data-rdate="'+day.date+'" data-rtime="'+esc((String(it.time).match(/\d{1,2}:\d{2}/)||[""])[0].padStart(5,"0"))+'" data-ritem="'+esc(it.name)+'">¥ 記這筆</button>'+
+    '<button class="rec-btn" data-recq="'+recAttr(recQ(it, day))+'">¥ 記這筆</button>'+
     '<button class="done-btn" aria-pressed="'+done+'">'+ICON.check+(done?'已完成':'標記完成')+'</button></div></article>';
   return h;
 }
@@ -1288,7 +1323,8 @@ function renderHotels(){
       (ht.tel?'<dt>電話</dt><dd><a href="tel:'+esc(ht.tel)+'">'+esc(ht.tel)+'</a></dd>':'')+
       '<dt>訂房編號</dt><dd>'+ht.booking.map(b=>esc(b)+'<button class="copy" data-copy="'+esc(b.replace(/（.*）/,"").replace(/^Agoda\s*/,""))+'">複製</button>').join("<br>")+'</dd></dl>'+
       (ht.note?'<div class="note-box">'+esc(ht.note)+'</div>':'')+
-      '<a class="mapbig" href="'+mapUrl(ht.map)+'" target="_blank" rel="noopener">'+ICON.pin+'開啟 Google 地圖</a></article>';
+      '<a class="mapbig" href="'+mapUrl(ht.map)+'" target="_blank" rel="noopener">'+ICON.pin+'開啟 Google 地圖</a>'+
+      '<button class="rec-btn hotel-rec" data-recq="'+recAttr(hotelRecQ(ht))+'">¥ 記這筆住宿</button></article>';
   });
   h+=backBtn();
   $("#sec-hotels").innerHTML=h;
@@ -1298,7 +1334,7 @@ function backBtn(){ return '<button class="back-btn" data-back="1">'+ICON.home+'
 
 /* ---- 旅行記帳：整頁切換到記帳網站（GitHub 版同一網站；其他地方開新分頁） ---- */
 function goExpense(params){
-  const url=D.expenseUrl, q=params?new URLSearchParams(params).toString():"";
+  const url=D.expenseUrl, q=params?(typeof params==="string"?params:new URLSearchParams(params).toString()):"";
   const link=url+(q?(url.includes("?")?"&":"?")+q:"");
   if(/^https?:/.test(url)) window.open(link,"_blank","noopener"); else location.href=link;
 }
@@ -1340,7 +1376,7 @@ document.addEventListener("click", e=>{
   if(t.dataset.ck){ ckTab=t.dataset.ck; renderChecklist(); return; }
   if(t.dataset.cdel!==undefined){ const l=ckList(ckTab); l.splice(+t.dataset.cdel,1); saveCk(l); toast("已刪除"); return; }
   if(t.id==="ckReset"){ store.set("ck_"+ckTab, null); renderChecklist(); toast("已恢復預設清單"); return; }
-  if(t.dataset.rec){ goExpense({ add:"1", date:t.dataset.rdate||"", time:t.dataset.rtime||"", item:t.dataset.ritem||"" }); return; }
+  if(t.dataset.recq){ goExpense(t.dataset.recq); return; }
   if(t.id==="expLink"){ e.preventDefault(); goExpense(null); return; }
   if(t.dataset.copy){ const v=t.dataset.copy; (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("已複製 "+v)).catch(()=>toast(v)); return; }
 });
