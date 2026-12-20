@@ -44,6 +44,7 @@ button{cursor:pointer}
 [hidden]{display:none !important}
 
 /* ---------- 首頁插畫橫幅 ---------- */
+.trip-back{display:flex;align-items:center;min-height:44px;padding:0 16px;background:var(--white);border-bottom:1px solid var(--line);color:inherit;font-weight:700;font-size:15px;text-decoration:none}
 .hero{background:var(--sky);position:relative;overflow:hidden}
 .hero svg{display:block;width:100%;height:auto}
 .hero-text{padding:14px 20px 18px;background:var(--white);border-bottom:1px solid var(--line)}
@@ -245,6 +246,7 @@ select:focus,input:focus,textarea:focus,button:focus-visible{outline:3px solid r
 </head>
 <body>
 <div class="app">
+  <a class="trip-back" id="tripBack" href="trip/">‹ 回旅行手冊</a>
 
   <!-- ================= 首頁插畫 ================= -->
   <header class="hero" aria-label="東京、藏王、富士山插畫">
@@ -1468,6 +1470,11 @@ function applyLinkPrefill(){
   if (it){ if (F.cat === 'transport') F.cat = ''; F.item = it.slice(0, 60); }
   buildForm(false);
 }
+
+/* 從旅行手冊進來時，「回旅行手冊」直接返回上一頁，保留原本的位置 */
+document.getElementById('tripBack').addEventListener('click', e => {
+  if (document.referrer && /\/trip\/?/.test(new URL(document.referrer).pathname) && history.length > 1){ e.preventDefault(); history.back(); }
+});
 
 (async function start(){
   $('#tripTitle').textContent = TRIP.title;
