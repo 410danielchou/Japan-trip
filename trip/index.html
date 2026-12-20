@@ -160,6 +160,8 @@ a{color:var(--primary)}
 
 .anim .card,.anim .move{opacity:0;transform:translateY(14px) scale(.98);animation:pop .55s cubic-bezier(.34,1.45,.64,1) forwards}
 @keyframes pop{to{opacity:1;transform:none}}
+#dayBody.swap{animation:dayin .22s ease-out}
+@keyframes dayin{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
 
 /* ---------- 行前清單 ---------- */
 .tabs{display:flex;gap:8px;margin-bottom:12px}
@@ -242,7 +244,7 @@ a{color:var(--primary)}
    - 每天可有兩個版本 plans.main（晴天／正常）與 plans.alt（雨天／備案），alt 可省略。
    ================================================================== */
 /* 加密的訂位資訊（GitHub 版才有；本機版為 null） */
-const SECRET_BOX = {"salt": "aXlFq/2s4r1Vv5j4Ax1knQ==", "iv": "qLSxw5StCMl0IDms", "iter": 600000, "ct": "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"};
+const SECRET_BOX = {"salt": "jGSbk3VT+H43WQnE3TBxvg==", "iv": "ZC/Jaa8kwtT2LCD5", "iter": 600000, "ct": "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"};
 
 const TRIP_DATA = {
   title: "東京・藏王・富士山 九天八夜",
@@ -1172,12 +1174,20 @@ function renderDaily(animate){
   const day=D.days[state.day];
   const sec=$("#sec-daily");
   sec.setAttribute("data-theme", day.theme);
-  let h='<div class="day-strip" role="tablist" aria-label="選擇日期">';
-  D.days.forEach((d,i)=>{
-    const di=dayInfo(d.date);
-    h+='<button class="day-btn" role="tab" data-day="'+i+'" aria-selected="'+(i===state.day)+'" style="--btn-c:'+THEME_COLOR[d.theme]+'"><span class="d">'+di.md+'</span><span class="w">'+di.w+'</span><span class="n">Day '+(i+1)+'</span></button>';
-  });
-  h+='</div>'+dayArt(day, animate)+'<div class="infobar" id="infobar"></div>';
+  // 日期列只建立一次，切換日期時只更新選取狀態，避免整列重畫造成跳動
+  let strip=sec.querySelector(".day-strip"), body=sec.querySelector("#dayBody");
+  if(!strip || !body){
+    let sh='<div class="day-strip" role="tablist" aria-label="選擇日期">';
+    D.days.forEach((d,i)=>{
+      const di=dayInfo(d.date);
+      sh+='<button class="day-btn" role="tab" data-day="'+i+'" aria-selected="false" style="--btn-c:'+THEME_COLOR[d.theme]+'"><span class="d">'+di.md+'</span><span class="w">'+di.w+'</span><span class="n">Day '+(i+1)+'</span></button>';
+    });
+    sec.innerHTML=sh+'</div><div id="dayBody"></div>';
+    strip=sec.querySelector(".day-strip"); body=sec.querySelector("#dayBody");
+  }
+  strip.querySelectorAll(".day-btn").forEach((b,i)=>b.setAttribute("aria-selected", i===state.day));
+  const oldArt=body.querySelector(".day-art"), sameTheme=oldArt && oldArt.dataset.theme===day.theme;
+  let h=(sameTheme ? oldArt.outerHTML.replace(/ fade/,"").replace(/<span class="cap">[^<]*<\/span>/,'<span class="cap">Day '+(state.day+1)+'・'+THEME_NAME[day.theme]+'</span>') : dayArt(day, animate))+'<div class="infobar" id="infobar"></div>';
   const di=dayInfo(day.date);
   h+='<div class="day-head"><h2>Day '+(state.day+1)+'・'+di.md+'（'+di.wShort+'）</h2><p>'+esc(day.title)+'</p></div>';
   const v=currentVariant(state.day);
@@ -1186,7 +1196,7 @@ function renderDaily(animate){
     h+='<div class="variant" role="group" aria-label="行程版本"><button data-variant="main" aria-pressed="'+(v==="main")+'">'+esc(L[0])+'</button><button data-variant="alt" aria-pressed="'+(v==="alt")+'">'+esc(L[1])+'</button></div>';
     if(v==="alt" && day.altNote) h+='<div class="variant-note">'+esc(day.altNote)+'</div>';
   }
-  h+='<div class="timeline'+(animate&&!reduceMotion?' anim':'')+'" id="timeline">';
+  h+='<div class="timeline" id="timeline">';
   let n=0;
   const covered=new Set(day.plans[v].filter(x=>x.rec&&x.rec.note).map(x=>x.rec.note)); // 已有獨立卡片的車次，不重複顯示「記這段交通」
   day.plans[v].forEach((it,idx)=>{
@@ -1195,7 +1205,11 @@ function renderDaily(animate){
     h+=renderCard(it, day, v, n++);
   });
   h+='</div>'+backBtn();
-  sec.innerHTML=h;
+  // 先鎖住高度，換內容時頁面不會因為長短不同而上下跳；淡入後再放開
+  body.style.minHeight=body.offsetHeight+"px";
+  body.innerHTML=h;
+  if(animate && !reduceMotion){ body.classList.remove("swap"); void body.offsetWidth; body.classList.add("swap"); }
+  clearTimeout(body._t); body._t=setTimeout(()=>{ body.style.minHeight=""; }, 350);
   renderInfobar();
   const act=sec.querySelector('.day-btn[aria-selected="true"]');
   // 只橫向捲動日期列，讓選到的日期置中；不要用 scrollIntoView，否則整頁會被往上拉
@@ -1210,7 +1224,7 @@ function dayArt(day, animate){
     artCache[day.theme]= g ? g.innerHTML : "";
   }
   const snow = day.theme==="tokyo" ? "" : (document.querySelector(".hero .snow")||{}).outerHTML||"";
-  return '<div class="day-art'+(animate&&!reduceMotion?' fade':'')+'" aria-hidden="true"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice">'+artCache[day.theme]+snow+'</svg>'+
+  return '<div class="day-art'+(animate&&!reduceMotion?' fade':'')+'" data-theme="'+day.theme+'" aria-hidden="true"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice">'+artCache[day.theme]+snow+'</svg>'+
     '<span class="cap">Day '+(D.days.indexOf(day)+1)+'・'+THEME_NAME[day.theme]+'</span></div>';
 }
 function renderInfobar(){
