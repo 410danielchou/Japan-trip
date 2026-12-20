@@ -535,8 +535,18 @@ function buildDates(){
   return out;
 }
 const DATES = buildDates();
-const dateLabel = iso => { const d = DATES.find(x => x.iso === iso); return d ? d.label + (d.note ? ' ' + d.note : '') : iso; };
-const shortDate = iso => { const d = DATES.find(x => x.iso === iso); return d ? d.label : iso; };
+/* 旅程以外的日期（例如出發前先付的訂金）也可以記 */
+const isISO = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !isNaN(new Date(v + 'T00:00:00Z'));
+const fmtISO = iso => { if (!isISO(iso)) return iso; const d = new Date(iso + 'T00:00:00Z'); return `${d.getUTCFullYear()}/${d.getUTCMonth()+1}/${d.getUTCDate()}（${WEEK[d.getUTCDay()]}）`; };
+const inTrip = iso => DATES.some(d => d.iso === iso);
+/* 旅程日期＋帳目裡出現過的其他日期，依日期排序 */
+function allDates(){
+  const extra = [...new Set((S.expenses || []).map(e => e.date).filter(x => isISO(x) && !inTrip(x)))]
+    .map(iso => ({ iso, label: fmtISO(iso), note: inTrip(iso) ? '' : '旅程外' }));
+  return [...DATES, ...extra].sort((a, b) => a.iso.localeCompare(b.iso));
+}
+const dateLabel = iso => { const d = DATES.find(x => x.iso === iso); return d ? d.label + (d.note ? ' ' + d.note : '') : fmtISO(iso); };
+const shortDate = iso => { const d = DATES.find(x => x.iso === iso); return d ? d.label : fmtISO(iso); };
 
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.hidden = false;
@@ -823,7 +833,7 @@ function renderOverview(){
   }
   html += `</div>`;
 
-  const days = DATES.filter(d => byDay[d.iso]);
+  const days = allDates().filter(d => byDay[d.iso]);
   if (days.length){
     html += `<div class="card"><h3>每日花費</h3>`;
     for (const d of days) html += `<div class="day-row"><span>${d.label}${d.note ? ' <span class="muted small">' + esc(d.note) + '</span>' : ''}</span><b>${fmt(byDay[d.iso], outCur)}</b></div>`;
@@ -914,7 +924,7 @@ function renderSettle(){
    ============================================================ */
 function fillFilters(){
   const keep = (el, html) => { const v = el.value; el.innerHTML = html; el.value = v; if (el.value !== v) el.value = ''; };
-  keep($('#fDate'), '<option value="">全部日期</option>' + DATES.map(d => `<option value="${d.iso}">${d.label.replace(/^2027\//, '')}</option>`).join(''));
+  keep($('#fDate'), '<option value="">全部日期</option>' + allDates().map(d => `<option value="${d.iso}">${d.label.replace(/^2027\//, '')}</option>`).join(''));
   keep($('#fCat'), '<option value="">全部類別</option>' + CATEGORIES.map(c => `<option value="${c.id}">${c.label}</option>`).join(''));
   keep($('#fPayer'), '<option value="">全部付款人</option>' + MEMBERS.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join(''));
 }
@@ -1120,7 +1130,9 @@ function buildForm(restored){
       <div class="hint">選好後，「怎麼分」會自動設成全額由代購對象支付。</div></div>` : ''}</div>`;
 
   html += `<div class="field"><label for="fDateSel"><span class="num">5</span>日期<span class="req">必填</span></label>
-    <select id="fDateSel">${DATES.map(d => opt(d.iso, d.label + (d.note ? '　' + d.note : ''), F.date === d.iso)).join('')}</select>
+    <select id="fDateSel">${DATES.map(d => opt(d.iso, d.label + (d.note ? '　' + d.note : ''), F.date === d.iso)).join('')}${opt('other', inTrip(F.date) || !F.date ? '其他日期…' : '其他日期：' + fmtISO(F.date), !inTrip(F.date))}</select>
+    ${!inTrip(F.date) ? `<div class="sub-field"><label for="fDateOther" class="small">選擇日期（旅程以外，例如出發前付的訂金）</label>
+      <input type="date" id="fDateOther" value="${esc(isISO(F.date) ? F.date : '')}" style="max-width:220px"></div>` : ''}
     <div class="sub-field"><label for="fTime" class="small">時間（24 小時制）</label>
       <input type="text" id="fTime" inputmode="numeric" maxlength="5" placeholder="例如 14:30" value="${esc(F.time || '')}" autocomplete="off" style="max-width:160px">
       <div class="hint">自動記錄輸入當下的時間，需要的話可以修改。</div></div></div>`;
@@ -1292,7 +1304,11 @@ $('#formBody').addEventListener('change', async ev => {
   if (t.id === 'fBank'){ F.bank = t.value; validate(); return; }
   if (t.id === 'fPayerSel'){ F.payer = t.value; updateSplit(); return; }
   if (t.id === 'fItem' && t.tagName === 'SELECT'){ F.item = t.value; validate(); return; }
-  if (t.id === 'fDateSel'){ F.date = t.value; validate(); return; }
+  if (t.id === 'fDateSel'){
+    if (t.value === 'other'){ F.date = ''; buildForm(); const el = $('#fDateOther'); if (el){ el.focus(); try { el.showPicker(); } catch {} } return; }
+    const wasOther = !inTrip(F.date); F.date = t.value; if (wasOther) buildForm(); else validate(); return;
+  }
+  if (t.id === 'fDateOther'){ F.date = isISO(t.value) ? t.value : ''; buildForm(); return; }
   if (t.id === 'fTime'){ const m = F.time.match(/^(\d{1,2}):(\d{1,2})$/); if (m){ F.time = pad2(m[1]) + ':' + pad2(m[2]); t.value = F.time; } validate(); return; }
   if (t.id === 'fCurSel'){ F.cur = t.value; fillAutoRate(); buildForm(); return; }
   if (t.id === 'fProxyFor'){
@@ -1465,7 +1481,7 @@ function applyLinkPrefill(){
   history.replaceState(null, '', location.pathname + location.hash);
   openForm(null);
   const d = q.get('date'), t = q.get('time'), it = (q.get('item') || '').trim();
-  if (d && DATES.some(x => x.iso === d)) F.date = d;
+  if (isISO(d)) F.date = d;
   if (/^\d{2}:\d{2}$/.test(t || '')) F.time = t;
   const cat = q.get('cat') || '';
   if (CATEGORIES.some(c => c.id === cat) && cat !== 'proxy') F.cat = cat;
