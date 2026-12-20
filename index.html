@@ -1456,12 +1456,26 @@ $('#importFile').addEventListener('change', async ev => {
    ============================================================ */
 window.addEventListener('online', renderSync);
 window.addEventListener('offline', renderSync);
+/* 從旅行網站「記這筆」帶入：?add=1&date=YYYY-MM-DD&time=HH:MM&item=品項 */
+function applyLinkPrefill(){
+  const q = new URLSearchParams(location.search);
+  if (q.get('add') !== '1') return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  openForm(null);
+  const d = q.get('date'), t = q.get('time'), it = (q.get('item') || '').trim();
+  if (d && DATES.some(x => x.iso === d)) F.date = d;
+  if (/^\d{2}:\d{2}$/.test(t || '')) F.time = t;
+  if (it){ if (F.cat === 'transport') F.cat = ''; F.item = it.slice(0, 60); }
+  buildForm(false);
+}
+
 (async function start(){
   $('#tripTitle').textContent = TRIP.title;
   $('#tripDates').textContent = `${DATES[0].label.replace(/（.）/, '')} – ${DATES[DATES.length-1].label.replace(/^\d+\//, '').replace(/（.）/, '')}`;
   if (!FIREBASE_CONFIG) await store.init();
   render();
   loadLiveRate(); setInterval(loadLiveRate, 60 * 60 * 1000);
+  try { applyLinkPrefill(); } catch (err){ console.error(err); }
   if (FIREBASE_CONFIG){
     try { await initFirebase(); }
     catch (err){
