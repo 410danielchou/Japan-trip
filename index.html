@@ -200,6 +200,18 @@ select:focus,input:focus,textarea:focus,button:focus-visible{outline:3px solid r
 .dd-btn .ph{color:var(--muted)}
 .dd-ico{width:30px;height:30px;border-radius:9px;background:#E3EDE6;color:var(--green);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .dd-ico svg{width:20px;height:20px}
+/* 類別顏色 */
+.c-transport{--cf:#2B6CB0;--cb:#E3EEF9}
+.c-lodging{--cf:#6B46C1;--cb:#EEE8FA}
+.c-food{--cf:#D9682B;--cb:#FCEBDD}
+.c-ticket{--cf:#0F8A7E;--cb:#DDF3F0}
+.c-shrine{--cf:#C53030;--cb:#FBE3E3}
+.c-souvenir{--cf:#C2417A;--cb:#FBE4EF}
+.c-proxy{--cf:#9A6A00;--cb:#FBF0D6}
+.c-shopping{--cf:#3D8B3D;--cb:#E3F1E3}
+.c-other{--cf:#5F6B76;--cb:#ECEFF2}
+.cat-ico[class*="c-"],.dd-ico[class*="c-"]{background:var(--cb);color:var(--cf)}
+.cat-row[class*="c-"] .bar i{background:var(--cf)}
 .dd-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;margin:0;padding:6px;list-style:none;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.10);max-height:340px;overflow-y:auto}
 .dd-list li{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 8px;border-radius:9px}
 .dd-list li[aria-selected="true"]{background:var(--gray);font-weight:700}
@@ -779,7 +791,7 @@ function render(){
   if (S.view === 'ledger') renderLedger();
 }
 
-const catIcon = id => `<span class="cat-ico" aria-hidden="true">${ICONS[id] || ICONS.other}</span>`;
+const catIcon = id => `<span class="cat-ico c-${catOf(id).id}" aria-hidden="true">${ICONS[id] || ICONS.other}</span>`;
 const demoTag = e => e.demo ? '<span class="tag-demo">示範</span>' : '';
 
 /* ============================================================
@@ -835,7 +847,7 @@ function renderOverview(){
   if (!cats.length) html += `<div class="empty">還沒有這個幣別的花費</div>`;
   for (const c of cats){
     const v = byCat[c.id], pct = total ? Math.round(v / total * 100) : 0;
-    html += `<div class="cat-row">${catIcon(c.id)}<div>${c.label}</div>
+    html += `<div class="cat-row c-${c.id}">${catIcon(c.id)}<div>${c.label}</div>
       <div class="cat-amt">${fmt(v, outCur)}<span class="cat-pct">${pct}%</span></div>
       <div class="bar"><i style="width:${Math.max(2, pct)}%"></i></div></div>`;
   }
@@ -1120,9 +1132,9 @@ function buildForm(restored){
 
   html += `<div class="field"><span class="lab" id="catLab"><span class="num">3</span>類別<span class="req">必填</span></span>
     <div class="dd"><button type="button" class="dd-btn" id="ddBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="catLab ddBtn">
-      ${c ? `<span class="dd-ico">${ICONS[c.id]}</span><span>${c.label}</span>` : '<span class="ph">請選擇</span>'}</button>
+      ${c ? `<span class="dd-ico c-${c.id}">${ICONS[c.id]}</span><span>${c.label}</span>` : '<span class="ph">請選擇</span>'}</button>
       <ul class="dd-list" id="ddList" role="listbox" hidden>${CATEGORIES.map(x =>
-        `<li role="option" data-cat="${x.id}" aria-selected="${F.cat === x.id}"><span class="dd-ico">${ICONS[x.id]}</span>${x.label}</li>`).join('')}</ul></div></div>`;
+        `<li role="option" data-cat="${x.id}" aria-selected="${F.cat === x.id}"><span class="dd-ico c-${x.id}">${ICONS[x.id]}</span>${x.label}</li>`).join('')}</ul></div></div>`;
 
   html += `<div class="field"><label for="fItem"><span class="num">4</span>項目<span class="req">必填</span></label>
     ${isTransport
