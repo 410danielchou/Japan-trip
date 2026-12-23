@@ -1093,7 +1093,7 @@ function openForm(id){
     F = { ...JSON.parse(JSON.stringify(e)), photo: e.photoId ? { id: e.photoId, data: null } : null, autoProxy: false };
   } else {
     const d = localStorage.getItem(LS.draft);
-    if (d){ try { F = { ...blankForm(), ...JSON.parse(d) }; restored = true; } catch { F = blankForm(); } }
+    if (d){ try { F = { ...blankForm(), ...JSON.parse(d) }; if (!F.timeSet) F.time = nowHM(); restored = true; } catch { F = blankForm(); } }
     else F = blankForm();
   }
   fillAutoRate();
@@ -1213,9 +1213,11 @@ function initTimeWheel(){
   const place = () => { if (!H.isConnected) return; H.scrollTop = h * WHEEL_H; M.scrollTop = m * WHEEL_H; };
   place(); requestAnimationFrame(place); setTimeout(place, 80); setTimeout(place, 350); // 表單剛打開時還沒顯示，晚一點再定位
   const mark = () => [H, M].forEach(c => { const i = Math.round(c.scrollTop / WHEEL_H); c.querySelectorAll('.wheel-item').forEach(el => el.classList.toggle('on', +el.dataset.v === i)); });
-  const read = () => { const hh = Math.min(23, Math.max(0, Math.round(H.scrollTop / WHEEL_H))), mm = Math.min(59, Math.max(0, Math.round(M.scrollTop / WHEEL_H))); F.time = pad2(hh) + ':' + pad2(mm); saveDraft(); validate(); };
+  let touched = false; // 只有手動滑過才算「自己選的時間」，程式定位不算
+  const read = () => { const hh = Math.min(23, Math.max(0, Math.round(H.scrollTop / WHEEL_H))), mm = Math.min(59, Math.max(0, Math.round(M.scrollTop / WHEEL_H))); F.time = pad2(hh) + ':' + pad2(mm); if (touched) F.timeSet = true; saveDraft(); validate(); };
   [H, M].forEach(c => {
     let tm;
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(ev => c.addEventListener(ev, () => { touched = true; }, { passive: true }));
     c.addEventListener('scroll', () => { mark(); clearTimeout(tm); tm = setTimeout(read, 120); }, { passive: true });
     c.addEventListener('click', e => { const it = e.target.closest('.wheel-item'); if (it) c.scrollTo({ top: +it.dataset.v * WHEEL_H, behavior: 'smooth' }); });
     c.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown'){ e.preventDefault(); c.scrollBy({ top: e.key === 'ArrowUp' ? -WHEEL_H : WHEEL_H, behavior: 'smooth' }); } });
@@ -1385,7 +1387,7 @@ $('#formBody').addEventListener('input', ev => {
   if (t.id === 'fTime'){
     let v = t.value.replace(/[^0-9:]/g, '');
     if (/^\d{3,4}$/.test(v)) v = v.padStart(4, '0').replace(/^(\d\d)(\d\d)$/, '$1:$2');
-    F.time = v; validate(); return;
+    F.time = v; F.timeSet = true; validate(); return;
   }
   if (t.id === 'fFrom' || t.id === 'fTo'){ F[t.id === 'fFrom' ? 'from' : 'to'] = t.value; saveDraft(); return; }
   if (t.dataset.sp !== undefined && t.type === 'number'){ F.vals[t.dataset.sp] = t.value === '' ? '' : Number(t.value); F.autoProxy = false; updateSplit(); }
@@ -1531,7 +1533,10 @@ function applyLinkPrefill(){
   openForm(null);
   const d = q.get('date'), t = q.get('time'), it = (q.get('item') || '').trim();
   if (isISO(d)) F.date = d;
-  if (/^\d{2}:\d{2}$/.test(t || '')) F.time = t;
+  // 行程當天現場記帳 → 用現在時刻；事前或事後補記 → 用行程卡上的時間
+  const todayISO = (() => { const n = new Date(); return `${n.getFullYear()}-${pad2(n.getMonth()+1)}-${pad2(n.getDate())}`; })();
+  F.time = (F.date !== todayISO && /^\d{2}:\d{2}$/.test(t || '')) ? t : nowHM();
+  F.timeSet = F.time !== nowHM();
   const cat = q.get('cat') || '';
   if (CATEGORIES.some(c => c.id === cat) && cat !== 'proxy') F.cat = cat;
   else if (F.cat === 'transport') F.cat = '';
